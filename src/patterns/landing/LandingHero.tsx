@@ -2,8 +2,7 @@ import { Icon } from '@iconify/react'
 import android from '@iconify-icons/material-symbols/android'
 import desktopMac from '@iconify-icons/material-symbols/desktop-mac-outline'
 import phoneIphone from '@iconify-icons/material-symbols/phone-iphone'
-import type { ReactNode } from 'react'
-import { Button } from '../../components/ui/button'
+import { DeviceFrame, PromotionDownloadLink, PromotionHero } from '../../components/promotion'
 import type { Locale } from '../../locale'
 import iconUrl from './assets/nivoca-icon.webp'
 import screenshotUrl from './assets/saved-words.webp'
@@ -48,51 +47,39 @@ const heroText = {
   },
 } satisfies Record<Locale, { title: string; lead: string; imageAlt: string }>
 
-export function StoreBadge({ kind, locale, href }: {
+export function StoreBadge({ kind, locale, href, testId }: {
   kind: keyof typeof appStores
   locale: Locale
   href?: string
+  testId?: string
 }) {
   const store = appStores[kind]
   return (
-    <Button asChild variant="outline" className={styles.storeBadge}>
-      <a href={href ?? store.href} target="_blank" rel="noopener noreferrer" lang={locale}
-        data-kind={kind} data-testid={`landing-${kind}-open`}>
-        <Icon icon={store.icon} width={26} height={26} aria-hidden="true" />
-        <span className="flex flex-col items-start">
-          <span className={styles.storeCaption}>{store.caption[locale]}</span>
-          <span className={styles.storeName}>{store.name}</span>
-        </span>
-      </a>
-    </Button>
+    <PromotionDownloadLink icon={<Icon icon={store.icon} width={26} height={26} />}
+      href={href ?? store.href} caption={store.caption[locale]} label={store.name}
+      target="_blank" lang={locale} data-testid={testId ?? `landing-${kind}-open`} />
   )
 }
 
-export function DeviceFrame({ children }: { children: ReactNode }) {
-  return (
-    <div className={styles.frame}>
-      <div className={styles.screen}>{children}</div>
-    </div>
-  )
+export function StoreLinks({ locale, placement = 'landing' }: { locale: Locale; placement?: 'landing' | 'download' }) {
+  return <>
+    {(['appstore', 'android', 'desktop'] as const).map(kind => (
+      <StoreBadge key={kind} kind={kind} locale={locale} testId={`${placement}-${kind}-open`} />
+    ))}
+  </>
 }
 
 export function LandingHero({ locale }: { locale: Locale }) {
   const copy = heroText[locale]
   return (
-    <section lang={locale} className={styles.hero}>
-      <img src={iconUrl} alt="" width={312} height={312} fetchPriority="high" className={styles.icon} />
-      <h1 className={styles.title}>{copy.title}<br />NiVoca</h1>
-      <p className={styles.lead}>{copy.lead}</p>
-      <div className={styles.storeList}>
-        <StoreBadge kind="appstore" locale={locale} />
-        <StoreBadge kind="android" locale={locale} />
-        <StoreBadge kind="desktop" locale={locale} />
-      </div>
-      <div className={styles.heroFrame}>
-        <DeviceFrame>
-          <img src={screenshotUrl} width={680} height={1475} alt={copy.imageAlt} decoding="async" />
-        </DeviceFrame>
-      </div>
-    </section>
+    <PromotionHero className="dark" lang={locale}
+      heading={<>{copy.title}<br />NiVoca</>}
+      description={copy.lead}
+      mark={<img src={iconUrl} alt="" width={312} height={312} fetchPriority="high" className={styles.icon} />}
+      actions={<StoreLinks locale={locale} />}
+      media={<DeviceFrame>
+        <img src={screenshotUrl} width={680} height={1475} alt={copy.imageAlt} decoding="async" />
+      </DeviceFrame>}
+    />
   )
 }
