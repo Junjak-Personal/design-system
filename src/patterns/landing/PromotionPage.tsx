@@ -53,7 +53,7 @@ export function NivocaPromotionPage({ locale }: { locale: Locale }) {
   ]
   const brand = <img src={logo} alt="NiVoca" width={240} height={59} />
   return (
-    <div className="dark bg-background text-foreground" lang={locale} id={id + '-top'}>
+    <div className="ds-theme" data-appearance="dark" lang={locale} id={id + '-top'}>
       <PromotionHeader brand={brand} brandHref={'#' + id + '-top'} navLabel={text.navigation} links={productLinks}
         action={<Button asChild><a href={site + '/contact'} target="_blank" rel="noopener noreferrer" data-testid="promotion-contact-open">{text.contact}</a></Button>} />
       <main>

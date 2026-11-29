@@ -72,7 +72,7 @@ export function StoreLinks({ locale, placement = 'landing' }: { locale: Locale; 
 export function LandingHero({ locale }: { locale: Locale }) {
   const copy = heroText[locale]
   return (
-    <PromotionHero className="dark" lang={locale}
+    <PromotionHero className="ds-theme" data-appearance="dark" lang={locale}
       heading={<>{copy.title}<br />NiVoca</>}
       description={copy.lead}
       mark={<img src={iconUrl} alt="" width={312} height={312} fetchPriority="high" className={styles.icon} />}
