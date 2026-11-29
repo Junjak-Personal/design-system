@@ -3,9 +3,9 @@ import { Button } from '../../components/ui/button'
 import { DeviceFrame, PromotionCta, PromotionFeature, PromotionFooter, PromotionHeader } from '../../components/promotion'
 import type { Locale } from '../../locale'
 import { LandingHero, StoreLinks } from './LandingHero'
-import logo from './assets/nivoca-logo.webp'
-import dictionary from './assets/dictionary.webp'
-import quiz from './assets/quiz.webp'
+import logo from './assets/nivoca-logo.webp?no-inline'
+import dictionary from './assets/dictionary.webp?no-inline'
+import quiz from './assets/quiz.webp?no-inline'
 
 const site = 'https://nivoca-landing.jun-devlog.win'
 const copy = {

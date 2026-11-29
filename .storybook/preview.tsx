@@ -8,7 +8,11 @@ function CatalogSettings({ locale, theme, children }: { locale: Locale; theme: s
     const root = document.documentElement
     root.lang = locale
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-    const applyTheme = () => root.classList.toggle('dark', theme === 'dark' || (theme === 'system' && systemTheme.matches))
+    const applyTheme = () => {
+      const dark = theme === 'dark' || (theme === 'system' && systemTheme.matches)
+      root.classList.toggle('dark', dark)
+      root.classList.toggle('light', !dark)
+    }
     applyTheme()
     systemTheme.addEventListener('change', applyTheme)
     return () => systemTheme.removeEventListener('change', applyTheme)
@@ -33,7 +37,6 @@ const preview: Preview = {
   )],
   parameters: {
     layout: 'padded',
-    options: { storySort: { method: 'alphabetical', order: ['시작하기', ['지금 버전'], 'Guidelines', 'UI', 'Examples', ['Landing', 'App', 'Desktop'], 'Foundation', 'Internal'] } },
   },
 }
 export default preview

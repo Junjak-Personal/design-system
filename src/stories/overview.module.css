@@ -8,7 +8,7 @@
 .specimen { background-color: #334d70; background-image: linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px); background-size: 25% 25%; color: #edf2f7; padding: clamp(18px,2.5vw,32px); display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
 .specimen figcaption,.specimenFoot { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1.5 ui-monospace,monospace; letter-spacing: .02em; gap: 8px; }
 .specimen strong { align-self: center; text-align: center; font-size: clamp(100px,15vw,210px); line-height: 1.05; font-weight: 700; }
-.specimenFoot :lang(ja) { font-family: var(--font-sans); font-size: 14px; }
+.specimenFoot :lang(ja) { font-family: var(--ds-font-sans); font-size: 14px; }
 .section { margin-top: clamp(30px,4.5vw,60px); }
 .section h2 { font-size: 19px; font-weight: 650; margin-bottom: 15px; letter-spacing: -.035em; }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }

@@ -5,17 +5,19 @@
   "type": "module",
   "packageManager": "pnpm@11.22.0",
   "engines": { "node": "^22.18.0 || ^24.11.0 || >=26.0.0" },
-  "files": ["dist"],
+  "files": ["dist", "licenses", "styles.d.css.ts"],
   "exports": {
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./styles.css": "./dist/styles.css"
+    "./nivoca": { "types": "./dist/nivoca.d.ts", "import": "./dist/nivoca.js" },
+    "./styles.css": { "types": "./styles.d.css.ts", "default": "./dist/styles.css" }
   },
   "scripts": {
     "dev": "storybook dev -p 6012 --no-open --disable-telemetry",
     "storybook": "storybook dev -p 6012 --no-open --disable-telemetry",
     "typecheck": "tsc --noEmit",
     "build": "vp build && tsc -p tsconfig.build.json",
-    "build-storybook": "storybook build --disable-telemetry"
+    "build-storybook": "storybook build --disable-telemetry",
+    "build:site": "pnpm typecheck && pnpm build && pnpm build-storybook && node scripts/package-site.mjs"
   },
   "peerDependencies": { "react": "^19.3.1", "react-dom": "^19.3.1" },
   "dependencies": {

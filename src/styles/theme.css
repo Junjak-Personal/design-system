@@ -11,7 +11,7 @@
 }
 
 @theme inline {
-  --font-sans: 'Pretendard JP', system-ui, sans-serif;
+  --font-sans: var(--ds-font-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -28,42 +28,38 @@
   --color-input: var(--border-strong);
   --color-ring: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: var(--ds-radius-badge);
+  --radius-md: var(--ds-radius-control);
+  --radius-lg: var(--ds-radius-card);
+  --radius-xl: var(--ds-radius-dialog);
 }
-:root {
-  color-scheme: light;
-  --background: #fff;
-  --foreground: #0a0a0a;
-  --card: #fff;
-  --secondary: #f5f5f5;
-  --muted-foreground: #6b6b6b;
-  --primary: #3d5a80;
-  --primary-foreground: #fff;
-  --accent-foreground: #3d5a80;
-  --border: #e5e5e5;
-  --border-strong: #d0d0d0;
-  --destructive: #b93e3b;
-  --success: #247858;
+:root, .ds-theme {
+  --ds-font-sans: 'Pretendard JP', system-ui, sans-serif;
+  --ds-radius-badge: 4px;
+  --ds-radius-control: 8px;
+  --ds-radius-card: 12px;
+  --ds-radius-dialog: 16px;
+  --background: light-dark(#fff, #0a0a0a);
+  --foreground: light-dark(#0a0a0a, #f5f5f5);
+  --card: light-dark(#fff, #141414);
+  --secondary: light-dark(#f5f5f5, #1e1e1e);
+  --muted-foreground: light-dark(#6b6b6b, #999);
+  --primary: var(--ds-brand-primary, #3d5a80);
+  --primary-foreground: var(--ds-brand-on-primary, #fff);
+  --accent-foreground: light-dark(var(--ds-brand-accent-light, #3d5a80), var(--ds-brand-accent-dark, #8ba4bd));
+  --border: light-dark(#e5e5e5, #2a2a2a);
+  --border-strong: light-dark(#d0d0d0, #4a4a4a);
+  --destructive: light-dark(#b93e3b, #f87171);
+  --destructive-fill: light-dark(#b93e3b, #ad3734);
+  --success: light-dark(#247858, #65b995);
 }
-.dark {
-  color-scheme: dark;
-  --background: #0a0a0a;
-  --foreground: #f5f5f5;
-  --card: #141414;
-  --secondary: #1e1e1e;
-  --muted-foreground: #999;
-  --accent-foreground: #8ba4bd;
-  --border: #2a2a2a;
-  --border-strong: #4a4a4a;
-  --destructive: #ad3734;
-  --success: #65b995;
-}
+:root, .ds-theme[data-appearance="system"] { color-scheme: light dark; }
+.dark, .ds-theme[data-appearance="dark"] { color-scheme: dark; }
+:root.light, .ds-theme[data-appearance="light"] { color-scheme: light; }
+.ds-theme { background: var(--background); color: var(--foreground); font-family: var(--ds-font-sans); }
 @layer base {
   * { border-color: var(--border); }
-  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--ds-font-sans); }
   :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
   :focus-visible { outline: 2px solid var(--accent-foreground); outline-offset: 3px; }
   button:enabled, a[href] { cursor: pointer; }

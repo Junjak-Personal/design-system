@@ -4,5 +4,5 @@
     "noEmit": false, "declaration": true, "emitDeclarationOnly": true,
     "rootDir": "src", "outDir": "dist"
   },
-  "include": ["src/index.ts"]
+  "include": ["src/index.ts", "src/nivoca.ts"]
 }

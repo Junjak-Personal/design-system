@@ -4,8 +4,8 @@ import desktopMac from '@iconify-icons/material-symbols/desktop-mac-outline'
 import phoneIphone from '@iconify-icons/material-symbols/phone-iphone'
 import { DeviceFrame, PromotionDownloadLink, PromotionHero } from '../../components/promotion'
 import type { Locale } from '../../locale'
-import iconUrl from './assets/nivoca-icon.webp'
-import screenshotUrl from './assets/saved-words.webp'
+import iconUrl from './assets/nivoca-icon.webp?no-inline'
+import screenshotUrl from './assets/saved-words.webp?no-inline'
 import styles from './landing.module.css'
 
 const appStores = {

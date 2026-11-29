@@ -5,6 +5,9 @@ import { version } from '../package.json'
 const mode = window.matchMedia('(prefers-color-scheme: dark)')
 function configure() {
   addons.setConfig({
+    layoutCustomisations: {
+      showPanel: (state, fallback) => state.storyId === 'start-overview--default' || state.storyId === 'guidelines-theme-and-installation--default' ? false : fallback,
+    },
     theme: create({
       base: mode.matches ? 'dark' : 'light',
       brandTitle: `Junjak Design System · v${version}`,

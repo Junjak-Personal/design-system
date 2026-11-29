@@ -35,7 +35,7 @@
 
 .blank[data-revealed='true'] {
   min-inline-size: 0;
-  color: light-dark(var(--primary), #8ba4bd);
+  color: var(--accent-foreground);
   border-color: currentColor;
 }
 
@@ -53,6 +53,6 @@
 }
 
 .choice[data-slot='button']:disabled { opacity: 1; }
-.choice[data-verdict='correct'] { border-color: var(--primary); color: light-dark(var(--primary), #8ba4bd); }
+.choice[data-verdict='correct'] { border-color: var(--primary); color: var(--accent-foreground); }
 .choice[data-verdict='incorrect'] { border-color: var(--destructive); color: var(--destructive); }
 .choice[data-verdict='other']:disabled { opacity: .72; }

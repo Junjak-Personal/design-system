@@ -20,9 +20,9 @@ export function PromotionHeader({ brand, brandHref, links, navLabel, action, cla
     <header {...props} className={cn(styles.header, className)}>
       <div className={styles.headerInner}>
         <a href={brandHref} className={styles.brand} data-testid="promotion-brand-open">{brand}</a>
-        <nav aria-label={navLabel} className={styles.navigation}>
+        {links.length > 0 && <nav aria-label={navLabel} className={styles.navigation}>
           {links.map((link, index) => <NavLink key={link.href} link={link} testId={`promotion-section-open-${index}`} />)}
-        </nav>
+        </nav>}
         {action}
       </div>
     </header>
