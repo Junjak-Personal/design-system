@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, fireEvent } from 'storybook/test'
 import { localeNames, useLocale } from '../../locale'
 import { Button } from '../ui/button'
 import { SegmentedControl, SwitchRow } from './choices'
@@ -83,7 +83,7 @@ export const SaveAndRestore: Story = {
     await userEvent.click(canvas.getByTestId('settings-form-save'))
     await expect(name).toHaveFocus()
     await expect(name).toHaveAttribute('aria-invalid', 'true')
-    await userEvent.type(name, 'Atelier')
+    await fireEvent.input(name, { target: { value: 'Atelier' } })
     await expect(name).not.toHaveAttribute('aria-invalid', 'true')
     await expect(time).toBeDisabled()
     canvas.getByRole('switch').focus()
@@ -92,7 +92,7 @@ export const SaveAndRestore: Story = {
     await userEvent.selectOptions(canvas.getByTestId('form-language-select'), 'ja')
     await userEvent.click(canvas.getByTestId('settings-form-save'))
     await expect(canvas.getByRole('status')).not.toBeEmptyDOMElement()
-    await userEvent.clear(name)
+    await fireEvent.input(name, { target: { value: '' } })
     await userEvent.click(canvas.getByTestId('settings-changes-reset'))
     await expect(name).toHaveValue('Atelier')
     await expect(canvas.getByTestId('form-language-select')).toHaveValue('ja')

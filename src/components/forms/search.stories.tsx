@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, fireEvent } from 'storybook/test'
 import { useLocale } from '../../locale'
 import { SearchField } from './search-field'
 import { formCopy } from './story-copy'
@@ -35,12 +35,12 @@ export const CommitAndClear: Story = {
   tags: ['verification'],
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByTestId('search-city-input')
-    await userEvent.type(input, 'Tokyo')
+    await userEvent.click(input)
+    await fireEvent.input(input, { target: { value: 'Tokyo' } })
     await expect(canvas.getAllByRole('listitem')).toHaveLength(3)
     await userEvent.keyboard('{Enter}')
     await expect(canvas.getAllByRole('listitem')).toHaveLength(1)
-    await userEvent.clear(input)
-    await userEvent.type(input, 'Atlantis')
+    await fireEvent.input(input, { target: { value: 'Atlantis' } })
     await userEvent.click(canvas.getByTestId('search-city-submit'))
     await expect(canvas.queryAllByRole('listitem')).toHaveLength(0)
     await userEvent.click(canvas.getByTestId('search-city-reset'))
