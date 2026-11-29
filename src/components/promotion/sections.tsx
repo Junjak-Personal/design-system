@@ -1,32 +1,15 @@
 import type { ComponentProps, ReactNode } from 'react'
+import { FooterFrame, HeaderFrame, type FooterProps, type HeaderProps, type PageLink } from '../layout/page-layout'
 import { cn } from '../../lib/utils'
 import { Button } from '../ui/button'
 import styles from './promotion.module.css'
 
-export type PromotionLink = Pick<ComponentProps<'a'>, 'target'> & { href: string; label: string }
+export type PromotionLink = PageLink
 type SectionProps = Omit<ComponentProps<'section'>, 'children'>
 type Heading = { heading: ReactNode; description: ReactNode }
 
-function NavLink({ link, testId }: { link: PromotionLink; testId: string }) {
-  return <a href={link.href} target={link.target} rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
-    data-testid={testId}>{link.label}</a>
-}
-
-export function PromotionHeader({ brand, brandHref, links, navLabel, action, className, ...props }:
-  Omit<ComponentProps<'header'>, 'children'> & {
-    brand: ReactNode; brandHref: string; links: readonly PromotionLink[]; navLabel: string; action?: ReactNode
-  }) {
-  return (
-    <header {...props} className={cn(styles.header, className)}>
-      <div className={styles.headerInner}>
-        <a href={brandHref} className={styles.brand} data-testid="promotion-brand-open">{brand}</a>
-        {links.length > 0 && <nav aria-label={navLabel} className={styles.navigation}>
-          {links.map((link, index) => <NavLink key={link.href} link={link} testId={`promotion-section-open-${index}`} />)}
-        </nav>}
-        {action}
-      </div>
-    </header>
-  )
+export function PromotionHeader(props: HeaderProps) {
+  return <HeaderFrame sticky {...props} testPrefix="promotion" />
 }
 
 export function PromotionHero({ heading, description, mark, actions, media, mediaWidth = 'phone', className, ...props }:
@@ -67,29 +50,8 @@ export function PromotionCta({ heading, description, actions, className, ...prop
   )
 }
 
-export function PromotionFooter({ brand, description, groups, navLabel, legal, className, ...props }:
-  Omit<ComponentProps<'footer'>, 'children'> & {
-    brand: ReactNode; description?: ReactNode; groups: readonly { heading: string; links: readonly PromotionLink[] }[]
-    navLabel: string; legal?: ReactNode
-  }) {
-  return (
-    <footer {...props} className={cn(styles.footer, className)}>
-      <div className={styles.footerContent}>
-        <div><div className={styles.brand}>{brand}</div>{description && <p className={styles.footerDescription}>{description}</p>}</div>
-        <nav aria-label={navLabel} className={styles.groupList}>
-          {groups.map((group, groupIndex) => (
-            <div key={group.heading}>
-              <h2>{group.heading}</h2>
-              <ul>{group.links.map((link, linkIndex) => (
-                <li key={link.href}><NavLink link={link} testId={`promotion-footer-open-${groupIndex}-${linkIndex}`} /></li>
-              ))}</ul>
-            </div>
-          ))}
-        </nav>
-      </div>
-      {legal && <div className={styles.legal}>{legal}</div>}
-    </footer>
-  )
+export function PromotionFooter(props: Exclude<FooterProps, { variant: 'compact' }>) {
+  return <FooterFrame {...props} testPrefix="promotion-footer" />
 }
 
 export function DeviceFrame({ variant = 'phone', children, className, ...props }:
