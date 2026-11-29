@@ -1,6 +1,6 @@
 {
   "name": "@junjak-personal/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.22.0",
@@ -15,6 +15,9 @@
     "dev": "storybook dev -p 6012 --no-open --disable-telemetry",
     "storybook": "storybook dev -p 6012 --no-open --disable-telemetry",
     "typecheck": "tsc --noEmit",
+    "test": "vp test run",
+    "test:unit": "vp test run --project unit",
+    "test:browser": "vp test run --project browser",
     "build": "vp build && tsc -p tsconfig.build.json",
     "build-storybook": "storybook build --disable-telemetry",
     "build:site": "pnpm typecheck && pnpm build && pnpm build-storybook && node scripts/package-site.mjs"

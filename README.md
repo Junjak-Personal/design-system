@@ -7,7 +7,7 @@ NiVoca의 폼, 앱 탐색, 프로모션 페이지에서 출발한 React 디자�
 React 19 프로젝트에 버전이 고정된 패키지를 설치합니다.
 
 ```sh
-pnpm add https://design-system.jun-devlog.win/packages/design-system-0.1.0.tgz
+pnpm add https://design-system.jun-devlog.win/packages/design-system-0.2.0.tgz
 ```
 
 앱의 진입점에서 스타일을 한 번 불러옵니다. 배포 CSS에는 Tailwind 유틸리티와 Pretendard JP가 포함됩니다. 한국어, 영어, 일본어를 지원하며 일본어 로케일 코드는 `ja`입니다.
@@ -37,9 +37,11 @@ export function Settings() {
 
 | 용도 | 주요 컴포넌트 |
 | --- | --- |
-| 폼·검색 | `TextField`, `TextareaField`, `SelectField`, `TimeField`, `SwitchRow`, `SegmentedControl`, `SearchField` |
+| 폼·검색 | `TextField`, `TextareaField`, `SelectField`, `TimeField`, `SwitchRow`, `SegmentedControl`, `SearchField`, `DatePicker`, `DateRangePicker`, `CheckboxList`, `NumberInput` |
+| 페이지 레이아웃 | `Header`, `Footer`, `PageLayout` |
 | 앱 화면 | `AppShell`, `AppHeader`, `ActionBar`, `AdaptiveDialog`, `FeedbackState` |
 | 프로모션 | `PromotionHeader`, `PromotionHero`, `PromotionFeature`, `PromotionCta`, `PromotionFooter`, `PromotionDownloadLink`, `DeviceFrame` |
+| 데이터 | `DataTable`, `Pagination`, `DescriptionList`, `StatCard` |
 | 기본 부품 | `Button`, `Input`, `Badge`, `Card`와 카드 슬롯 |
 | NiVoca 제품 패턴 | `@junjak-personal/design-system/nivoca`의 `NivocaPromotionPage`, `WordCard`, `DailyQuiz`, `OcrTextEditor`, `OcrWordList`, `OcrResultOverlay` |
 
@@ -50,10 +52,13 @@ export function Settings() {
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
+pnpm test
 pnpm build:site
 ```
 
-개발 Storybook은 6012 포트에서 실행됩니다. `build:site`는 TypeScript 검사, Vite+ 라이브러리 빌드, 정적 Storybook 빌드를 실행하고 설치용 파일을 `storybook-static/packages/`에 만듭니다. Storybook의 `verification` 태그에는 검색 확정, 폼 저장·복구, 탐색과 포커스의 상호작용 검증이 있습니다.
+개발 Storybook은 6012 포트에서 실행됩니다. `pnpm test`는 Vite+에 포함된 Vitest 5.1.1로 단위 테스트와 브라우저 테스트를 실행합니다. 브라우저 프로젝트는 내장 Preview 프로바이더를 사용하며, 화면을 열 수 있는 환경에서 실행합니다. `pnpm test:unit`은 브라우저 없이 실행할 수 있습니다.
+
+`build:site`는 TypeScript 검사, Vite+ 라이브러리 빌드, 정적 Storybook 빌드를 실행하고 설치용 파일을 `storybook-static/packages/`에 만듭니다. Storybook의 `verification` 태그에는 검색 확정, 폼 저장·복구, 탐색과 포커스의 상호작용 검증이 있습니다.
 
 정적 서버 설정은 `deploy/`에 있습니다. `www/current`에 카탈로그를, `www/packages/`에 버전별 패키지를 두고 `docker compose up -d`로 실행합니다. 기본 수신 주소는 `127.0.0.1:7777`입니다.
 

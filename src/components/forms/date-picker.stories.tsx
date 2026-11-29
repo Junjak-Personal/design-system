@@ -4,16 +4,16 @@ import { expect } from 'storybook/test'
 import { useLocale } from '../../locale'
 import { DatePicker } from './date-picker'
 
-function Example({ disabled = false }: { disabled?: boolean }) {
-  const [date, setDate] = useState('2024-02-28')
+function Example({ disabled = false, limited = false }: { disabled?: boolean; limited?: boolean }) {
+  const [date, setDate] = useState(limited ? '2024-02-28' : '')
   const copy = {
     ko: ['공개일', '2월 1일부터 3월 31일까지 선택할 수 있습니다.'],
     en: ['Publication date', 'Choose a date between February 1 and March 31.'],
     ja: ['公開日', '2月1日から3月31日まで選択できます。'],
   }[useLocale()]
   return <div className="mx-auto max-w-md p-4">
-    <DatePicker label={copy[0]} description={copy[1]} name="publish" value={date} onValueChange={setDate}
-      min="2024-02-01" max="2024-03-31" disabled={disabled} />
+    <DatePicker label={copy[0]} description={limited ? copy[1] : undefined} name="publish" value={date} onValueChange={setDate}
+      min={limited ? "2024-02-01" : undefined} max={limited ? "2024-03-31" : undefined} disabled={disabled} />
   </div>
 }
 
@@ -21,9 +21,10 @@ const meta = { title: 'UI/Form/Date Picker', component: Example, tags: ['autodoc
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = { name: '기본' }
+export const Restricted: Story = { args: { limited: true } }
 export const Disabled: Story = { args: { disabled: true } }
 export const CalendarSelection: Story = {
-  tags: ['verification'],
+  args: { limited: true }, tags: ['verification'],
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByTestId('form-publish-input')
     const trigger = canvas.getByTestId('date-publish-open')

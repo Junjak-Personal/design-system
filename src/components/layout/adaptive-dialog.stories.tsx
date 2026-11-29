@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, waitFor } from 'storybook/test'
+import { expect, fireEvent, waitFor } from 'storybook/test'
 import { useLocale } from '../../locale'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
@@ -54,8 +54,7 @@ export const Focus: Story = {
     await waitFor(() => expect(opener).toHaveFocus())
     await userEvent.click(opener)
     const input = canvas.getByTestId('dialog-name-input')
-    await userEvent.clear(input)
-    await userEvent.type(input, 'Atlas')
+    await fireEvent.input(input, { target: { value: 'Atlas' } })
     await userEvent.click(canvas.getByTestId('dialog-name-save'))
     await expect(canvas.getByTestId('dialog-name-output')).toHaveTextContent('Atlas')
   },

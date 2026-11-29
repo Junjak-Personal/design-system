@@ -18,10 +18,19 @@ const surfaces = [
     ko: '게임 OCR과 단어 저장', en: 'Game OCR and vocabulary capture', ja: 'ゲームOCRと単語の保存' },
 ] as const
 const copy = {
-  ko: { intro: 'NiVoca에서 다듬은 폼, 앱 탐색, 프로모션 섹션을 내 제품의 테마로 조립하세요.', use: '다른 앱에 적용하기', examples: 'NiVoca 적용 예제', stack: '개발 환경', type: '서체 견본' },
-  en: { intro: 'Build forms, app navigation, and promotion pages with patterns from NiVoca and your own product theme.', use: 'Use in another app', examples: 'NiVoca examples', stack: 'Toolchain', type: 'Type specimen' },
-  ja: { intro: 'NiVoca で培ったフォーム、ナビゲーション、プロモーションの部品を、自分の製品のテーマで組み立てられます。', use: '別のアプリで使う', examples: 'NiVoca の使用例', stack: '開発環境', type: '書体見本' },
+  ko: { intro: 'NiVoca에서 다듬은 폼, 앱 탐색, 프로모션 섹션을 내 제품의 테마로 조립하세요.', use: '다른 앱에 적용하기', components: '컴포넌트 바로가기', examples: 'NiVoca 적용 예제', stack: '개발 환경', type: '서체 견본' },
+  en: { intro: 'Build forms, app navigation, and promotion pages with patterns from NiVoca and your own product theme.', use: 'Use in another app', components: 'Explore components', examples: 'NiVoca examples', stack: 'Toolchain', type: 'Type specimen' },
+  ja: { intro: 'NiVoca で培ったフォーム、ナビゲーション、プロモーションの部品を、自分の製品のテーマで組み立てられます。', use: '別のアプリで使う', components: 'コンポーネント', examples: 'NiVoca の使用例', stack: '開発環境', type: '書体見本' },
 }
+const shortcuts = [
+  { label: 'Header', id: 'ui-layout-header--default' },
+  { label: 'Footer', id: 'ui-layout-footer--default' },
+  { label: 'Page Layout', id: 'ui-layout-page-layout--default' },
+  { label: 'Date Picker', id: 'ui-form-date-picker--default' },
+  { label: 'Date Range Picker', id: 'ui-form-date-range-picker--default' },
+  { label: 'Data Table', id: 'ui-data-data-table--default' },
+  { label: 'Description List', id: 'ui-data-description-list--default' },
+]
 const versions = [['React', devDependencies.react], ['TypeScript', devDependencies.typescript], ['Vite+', devDependencies['vite-plus']], ['Storybook', devDependencies.storybook]]
 
 function Overview() {
@@ -48,6 +57,14 @@ function Overview() {
           <div className={styles.specimenFoot}><span lang="ja">まなぶ</span><span>U+5B66</span></div>
         </figure>
       </div>
+      <section className={styles.section}>
+        <h2>{text.components}</h2>
+        <nav aria-label={text.components} className="flex flex-wrap gap-2">
+          {shortcuts.map(({ id, label }) => <Button key={id} variant="outline" size="sm" asChild>
+            <a target="_top" data-testid={'overview-component-open-' + id} href={href(id)}>{label}</a>
+          </Button>)}
+        </nav>
+      </section>
       <section className={styles.section}>
         <h2>{text.examples}</h2>
         <div className={styles.grid}>
