@@ -29,7 +29,7 @@ export function SearchField({ name = 'query', label, clearLabel, submitLabel, pl
             <Icon aria-hidden="true" icon={search} className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
             <Input id={id} name={name} type="text" inputMode="search" enterKeyHint="search" placeholder={placeholder}
               autoCapitalize="none" autoCorrect="off" spellCheck={false} value={searchInput} onChange={event => onSearchInputChange(event.target.value)}
-              className="min-h-11 bg-secondary ps-10" data-testid={'search-' + name + '-input'} />
+              className="min-h-11 bg-muted ps-10" data-testid={'search-' + name + '-input'} />
           </div>
           <Button type="reset" size="icon" variant="outline" className="size-11" aria-label={clearLabel} title={clearLabel} data-testid={'search-' + name + '-reset'}>
             <Icon icon={clear} aria-hidden="true" />

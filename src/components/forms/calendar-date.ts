@@ -38,16 +38,18 @@ export function moveDate(value: string, delta: number, unit: 'days' | 'months') 
   return isoDate(date)
 }
 
-export function monthGrid(value: string) {
+export function monthGrid(value: string, { adjacent = false, fixedWeeks = false } = {}) {
   const first = calendarDate(value.slice(0, 7) + '-01')
   if (!first) return []
   const year = first.getUTCFullYear()
   const month = first.getUTCMonth() + 1
   const offset = first.getUTCDay()
   const count = fromParts(year, month + 1, 0).getUTCDate()
-  return Array.from({ length: Math.ceil((offset + count) / 7) * 7 }, (_, index) => {
+  return Array.from({ length: fixedWeeks ? 42 : Math.ceil((offset + count) / 7) * 7 }, (_, index) => {
     const day = index - offset + 1
-    return day < 1 || day > count ? '' : isoDate(fromParts(year, month, day))
+    if (!adjacent && (day < 1 || day > count)) return ''
+    const date = fromParts(year, month, day)
+    return date.getUTCFullYear() < 1 || date.getUTCFullYear() > 9999 ? '' : isoDate(date)
   })
 }
 

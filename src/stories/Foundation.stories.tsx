@@ -8,16 +8,33 @@ import close from '@iconify-icons/material-symbols/close'
 import { useLocale } from '../locale'
 
 const tokens = ['background', 'card', 'secondary', 'border', 'foreground', 'muted-foreground', 'primary', 'accent-foreground', 'success', 'destructive']
-const text = {
-  ko: { colors: '의미별 색상', type: '서체와 글자 크기', space: '간격과 모서리', spacing: '간격', radius: '모서리', icons: '아이콘', sample: '단어를 모으고 기억하기' },
-  en: { colors: 'Semantic colors', type: 'Typography', space: 'Spacing and radius', spacing: 'Spacing', radius: 'Corner radius', icons: 'Icons', sample: 'Collect and remember words' },
-  ja: { colors: '役割別の色', type: '書体と文字サイズ', space: '余白と角丸', spacing: '余白', radius: '角丸', icons: 'アイコン', sample: 'ことばを集めて覚える' },
+const motionTokens = [
+  ['micro', '200ms'], ['scale', '250ms'], ['fade', '300ms'], ['rise', '350ms'],
+  ['reveal', '700ms'], ['reveal-distance', '28px'], ['stagger', '80ms'],
+] as const
+const motionGuide = {
+  ko: '앱 요소의 등장에는 scale, fade, rise를 사용합니다. 랜딩의 스크롤 등장에는 reveal을 쓰고, 같은 섹션의 다음 요소는 stagger만큼 늦춥니다.',
+  en: 'Use scale, fade, and rise for app entrances. Use reveal for landing sections and stagger to delay the next element in a section.',
+  ja: 'アプリの要素には scale、fade、rise を使います。ランディングページには reveal を使い、同じセクションの次の要素を stagger で遅らせます。',
 }
-function FoundationContent({ section }: { section: 'colors' | 'type' | 'space' | 'icons' }) {
+const text = {
+  ko: { colors: '의미별 색상', type: '서체와 글자 크기', space: '간격과 모서리', spacing: '간격', radius: '모서리', icons: '아이콘', motion: '모션 토큰', sample: '단어를 모으고 기억하기' },
+  en: { colors: 'Semantic colors', type: 'Typography', space: 'Spacing and radius', spacing: 'Spacing', radius: 'Corner radius', icons: 'Icons', motion: 'Motion tokens', sample: 'Collect and remember words' },
+  ja: { colors: '役割別の色', type: '書体と文字サイズ', space: '余白と角丸', spacing: '余白', radius: '角丸', icons: 'アイコン', motion: 'モーショントークン', sample: 'ことばを集めて覚える' },
+}
+function FoundationContent({ section }: { section: 'colors' | 'type' | 'space' | 'icons' | 'motion' }) {
   const locale = useLocale()
   const copy = text[locale]
   return <article className="mx-auto max-w-4xl p-4 text-foreground sm:p-8">
     <h1 className="mb-8 text-3xl font-bold tracking-tight">{copy[section]}</h1>
+    {section === 'motion' && <div className="grid gap-5">
+      <p className="text-muted-foreground">{motionGuide[locale]}</p>
+      <dl className="rounded-lg border bg-card px-4">
+        {motionTokens.map(([token, value]) => <div className="flex flex-wrap justify-between gap-2 border-b py-3 font-mono text-sm last:border-b-0" key={token}>
+          <dt>{'--ds-motion-' + token}</dt><dd>{value}</dd>
+        </div>)}
+      </dl>
+    </div>}
     {section === 'colors' && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{tokens.map(token =>
       <div key={token} className="overflow-hidden rounded-lg border bg-card"><div className="h-18 border-b" style={{ backgroundColor: 'var(--' + token + ')' }} /><code className="block p-3 text-xs">{'--' + token}</code></div>
     )}</div>}
@@ -42,3 +59,4 @@ export const Colors: Story = { args: { section: 'colors' } }
 export const Typography: Story = { args: { section: 'type' } }
 export const Spacing: Story = { args: { section: 'space' } }
 export const Icons: Story = { args: { section: 'icons' } }
+export const Motion: Story = { args: { section: 'motion' } }

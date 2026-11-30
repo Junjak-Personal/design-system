@@ -28,7 +28,7 @@ function FieldFrame({ label, description, error, children, id: suppliedId, requi
   )
 }
 
-const fieldStyle = 'min-h-11 w-full min-w-0 rounded-md border border-input bg-secondary px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive'
+const fieldStyle = 'min-h-11 w-full min-w-0 rounded-md border border-input bg-muted px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive'
 
 export function TextField({ label, description, error, className, ...input }: FieldLabels & ComponentProps<'input'>) {
   return (

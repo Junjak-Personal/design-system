@@ -5,6 +5,7 @@ import check from '@iconify-icons/material-symbols/check'
 import close from '@iconify-icons/material-symbols/close'
 import search from '@iconify-icons/material-symbols/search'
 import { Button } from '../../components/ui/button'
+import { Tooltip } from '../../components/ui/tooltip'
 import type { Locale } from '../../locale'
 import { desktopCopy } from './copy'
 
@@ -132,10 +133,12 @@ export function OcrResultOverlay({ source, onHide, footer, ...list }: OcrResultO
     <section aria-labelledby={title} className="grid w-full max-w-[40rem] gap-3 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-md">
       <header className="flex items-center justify-between gap-3">
         <h2 id={title} className="font-semibold">{copy.title}</h2>
-        <Button variant="outline" size="icon" type="button" onClick={onHide} title={copy.hide}
-          aria-label={copy.hide} data-testid="desktop-overlay-hide">
-          <Icon icon={close} aria-hidden="true" />
-        </Button>
+        <Tooltip content={copy.hide}>
+          <Button variant="outline" size="icon" type="button" onClick={onHide}
+            aria-label={copy.hide} data-testid="desktop-overlay-hide">
+            <Icon icon={close} aria-hidden="true" />
+          </Button>
+        </Tooltip>
       </header>
       <p className="text-sm text-muted-foreground">{copy.hint}</p>
       <details className="rounded-md border border-border px-3 py-2">

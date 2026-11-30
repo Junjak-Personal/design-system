@@ -7,7 +7,7 @@ NiVoca의 폼, 앱 탐색, 프로모션 페이지에서 출발한 React 디자�
 React 19 프로젝트에 버전이 고정된 패키지를 설치합니다.
 
 ```sh
-pnpm add https://design-system.jun-devlog.win/packages/design-system-0.2.0.tgz
+pnpm add https://design-system.jun-devlog.win/packages/design-system-0.3.0.tgz
 ```
 
 앱의 진입점에서 스타일을 한 번 불러옵니다. 배포 CSS에는 Tailwind 유틸리티와 Pretendard JP가 포함됩니다. 한국어, 영어, 일본어를 지원하며 일본어 로케일 코드는 `ja`입니다.

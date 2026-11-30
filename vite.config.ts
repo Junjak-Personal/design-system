@@ -29,7 +29,7 @@ export default defineConfig({
     assetsDir: '',
     lib: { entry: { index: 'src/library.ts', nivoca: 'src/nivoca.ts' }, formats: ['es'], fileName: (_format, entry) => entry + '.js', cssFileName: 'styles' },
     rolldownOptions: {
-      external: [/^react(?:\/|$)/, /^react-dom(?:\/|$)/, '@iconify/react', '@radix-ui/react-slot', 'clsx', 'tailwind-merge', 'class-variance-authority'],
+      external: [/^react(?:\/|$)/, /^react-dom(?:\/|$)/, /^@visactor\/vtable(?:\/|$)/, '@iconify/react', '@radix-ui/react-slot', '@radix-ui/react-tooltip', 'clsx', 'tailwind-merge', 'class-variance-authority'],
     },
   },
 })

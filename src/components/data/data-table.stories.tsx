@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { expect, fireEvent, within } from 'storybook/test'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SearchField } from '../forms/search-field'
@@ -18,19 +18,19 @@ const words = {
   en: { title: 'Editions', name: 'Title', pages: 'Pages', formats: 'Formats', search: 'Search titles', clear: 'Clear search', submit: 'Search', error: 'The editions could not be loaded.' },
   ja: { title: '出版一覧', name: 'タイトル', pages: 'ページ数', formats: '版型の数', search: 'タイトル検索', clear: '検索をクリア', submit: '検索', error: '出版一覧を読み込めませんでした。' },
 }
-function EditionTable({ start = 'ready' }: { start?: 'ready' | 'loading' | 'empty' | 'error' }) {
+function EditionTable({ start = 'ready', richCells = false }: { start?: 'ready' | 'loading' | 'empty' | 'error'; richCells?: boolean }) {
   const copy = words[useLocale()]
   const [phase, setPhase] = useState(start)
   const [searchInput, setSearchInput] = useState('')
   const [appliedQuery, setAppliedQuery] = useState('')
   const [page, setPage] = useState(1)
   const [size, setSize] = useState(3)
-  const columns: DataColumn<(typeof titles)[number]>[] = [
-    { id: 'name', heading: copy.name, accessor: row => row.name, sortable: true, render: row => <strong>{row.name}</strong> },
+  const columns = useMemo<DataColumn<(typeof titles)[number]>[]>(() => [
+    { id: 'name', heading: copy.name, accessor: row => row.name, sortable: true, render: richCells ? row => <strong>{row.name}</strong> : undefined },
     { id: 'pages', heading: copy.pages, accessor: row => row.pages, align: 'end', sortable: true },
-    { id: 'formats', heading: copy.formats, accessor: row => row.formats, align: 'end', render: row => <Badge>{row.formats}</Badge> },
-  ]
-  const rows = phase === 'empty' ? [] : titles.filter(row => row.name.toLowerCase().includes(appliedQuery.toLowerCase()))
+    { id: 'formats', heading: copy.formats, accessor: row => row.formats, align: 'end', render: richCells ? row => <Badge>{row.formats}</Badge> : undefined },
+  ], [copy, richCells])
+  const rows = useMemo(() => phase === 'empty' ? [] : titles.filter(row => row.name.toLowerCase().includes(appliedQuery.toLowerCase())), [phase, appliedQuery])
   return <section className="mx-auto grid w-full max-w-3xl gap-5 p-4 sm:p-6">
     <h1 className="text-2xl font-bold tracking-tight">{copy.title}</h1>
     <SearchField name="editions" label={copy.search} submitLabel={copy.submit} clearLabel={copy.clear} searchInput={searchInput}
@@ -44,12 +44,14 @@ const meta = { title: 'UI/Data/Data Table', component: EditionTable } satisfies 
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = { name: '기본' }
+export const CustomCells: Story = { args: { richCells: true } }
 export const Loading: Story = { args: { start: 'loading' } }
 export const Empty: Story = { args: { start: 'empty' } }
 export const Error: Story = { args: { start: 'error' } }
 export const SortAndFilter: Story = {
   tags: ['verification'],
   play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByTestId('table-view-toggle'))
     await userEvent.click(canvas.getByTestId('pagination-page-next'))
     await expect(canvas.getByText('Echo')).toBeVisible()
     const sort = canvas.getByTestId('table-column-sort-pages')

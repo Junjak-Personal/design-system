@@ -1,6 +1,7 @@
 export { TextField, TextareaField, SelectField, TimeField } from './fields'
 export { SwitchRow, SegmentedControl } from './choices'
 export { SearchField } from './search-field'
-export { DatePicker, DateRangePicker, type DateRange } from './date-picker'
+export { DatePicker } from './date-picker'
+export { DateRangePicker, type DateRange } from './date-range-picker'
 export { CheckboxList } from './checkbox-list'
 export { NumberInput } from './number-input'

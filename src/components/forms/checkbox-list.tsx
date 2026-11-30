@@ -26,7 +26,7 @@ export function CheckboxList<Value extends string>({ name, label, options, value
   return <fieldset disabled={disabled} className="min-w-0">
     <legend className="mb-2 text-sm font-semibold">{label}</legend>
     <div className="divide-y overflow-hidden rounded-md border bg-card">
-      {selectAllLabel && options.length > 0 && <label className={rowStyle + ' bg-secondary font-medium'}>
+      {selectAllLabel && options.length > 0 && <label className={rowStyle + ' bg-muted font-medium'}>
         <input type="checkbox" checked={allSelected} disabled={enabled.length === 0} className="size-4 accent-primary"
           ref={element => { if (element) element.indeterminate = selectedCount > 0 && !allSelected }}
           data-testid={'checkbox-' + name + '-all'} onChange={event => change(enabled, event.currentTarget.checked)} />{selectAllLabel}

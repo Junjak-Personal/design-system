@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { FooterFrame, HeaderFrame, type FooterProps, type HeaderProps, type PageLink } from '../layout/page-layout'
 import { cn } from '../../lib/utils'
 import { Button } from '../ui/button'
+import { ScrollReveal } from '../motion'
 import styles from './promotion.module.css'
 
 export type PromotionLink = PageLink
@@ -25,16 +26,17 @@ export function PromotionHero({ heading, description, mark, actions, media, medi
   )
 }
 
-export function PromotionFeature({ heading, description, label, media, mediaPosition = 'end', className, ...props }:
-  SectionProps & Heading & { label?: ReactNode; media: ReactNode; mediaPosition?: 'start' | 'end' }) {
+export function PromotionFeature({ heading, description, label, media, mediaPosition = 'end', reveal = false, className, ...props }:
+  SectionProps & Heading & { label?: ReactNode; media: ReactNode; mediaPosition?: 'start' | 'end'; reveal?: boolean }) {
+  const Block = reveal ? ScrollReveal : 'div'
   return (
     <section {...props} className={cn(styles.feature, className)} data-media-position={mediaPosition}>
-      <div className={styles.featureCopy}>
+      <Block className={styles.featureCopy}>
         {label && <p className={styles.label}>{label}</p>}
         <h2>{heading}</h2>
         <div className={styles.description}>{description}</div>
-      </div>
-      <div className={styles.featureMedia}>{media}</div>
+      </Block>
+      <Block className={styles.featureMedia} {...(reveal && { delayStep: 1 as const })}>{media}</Block>
     </section>
   )
 }

@@ -4,8 +4,8 @@ import { expect } from 'storybook/test'
 import { useLocale } from '../../locale'
 import { DatePicker } from './date-picker'
 
-function Example({ disabled = false, limited = false }: { disabled?: boolean; limited?: boolean }) {
-  const [date, setDate] = useState(limited ? '2024-02-28' : '')
+function Example({ disabled = false, limited = false, empty = false }: { disabled?: boolean; limited?: boolean; empty?: boolean }) {
+  const [date, setDate] = useState(limited ? '2024-02-28' : empty ? '' : '2026-09-15')
   const copy = {
     ko: ['공개일', '2월 1일부터 3월 31일까지 선택할 수 있습니다.'],
     en: ['Publication date', 'Choose a date between February 1 and March 31.'],
@@ -21,6 +21,7 @@ const meta = { title: 'UI/Form/Date Picker', component: Example, tags: ['autodoc
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = { name: '기본' }
+export const Empty: Story = { args: { empty: true } }
 export const Restricted: Story = { args: { limited: true } }
 export const Disabled: Story = { args: { disabled: true } }
 export const CalendarSelection: Story = {
@@ -37,5 +38,25 @@ export const CalendarSelection: Story = {
     await expect(trigger).toHaveFocus()
     await userEvent.click(canvas.getByTestId('date-publish-clear'))
     await expect(input).toHaveValue('')
+  },
+}
+
+
+export const MonthAndYear: Story = {
+  name: '월 · 연도 선택',
+  play: async ({ canvas, userEvent }) => {
+    const find = (suffix: string) => canvas.getByTestId('date-publish-' + suffix)
+    await userEvent.click(find('open'))
+    await userEvent.click(find('choose-year'))
+    await expect(find('year-2026')).toHaveFocus()
+    await userEvent.click(find('next-page'))
+    await userEvent.click(find('year-2030'))
+    await expect(find('month-9')).toHaveFocus()
+    await userEvent.click(find('month-3'))
+    await expect(find('choose-month')).toHaveFocus()
+    await expect(canvas.getByTestId('form-publish-input')).toHaveValue('2026-09-15')
+    await userEvent.click(find('select-2030-03-01'))
+    await expect(canvas.getByTestId('form-publish-input')).toHaveValue('2030-03-01')
+    await expect(find('open')).toHaveFocus()
   },
 }

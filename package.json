@@ -1,6 +1,6 @@
 {
   "name": "@junjak-personal/design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.22.0",
@@ -12,8 +12,8 @@
     "./styles.css": { "types": "./styles.d.css.ts", "default": "./dist/styles.css" }
   },
   "scripts": {
-    "dev": "storybook dev -p 6012 --no-open --disable-telemetry",
-    "storybook": "storybook dev -p 6012 --no-open --disable-telemetry",
+    "dev": "storybook dev -p 6012 --ci --disable-telemetry",
+    "storybook": "storybook dev -p 6012 --ci --disable-telemetry",
     "typecheck": "tsc --noEmit",
     "test": "vp test run",
     "test:unit": "vp test run --project unit",
@@ -27,6 +27,8 @@
     "@iconify/react": "6.0.4",
     "@iconify-icons/material-symbols": "2.0.11",
     "@radix-ui/react-slot": "1.5.0",
+    "@radix-ui/react-tooltip": "1.4.1",
+    "@visactor/vtable": "1.26.9",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "tailwind-merge": "3.7.1"
@@ -39,6 +41,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
+    "echarts": "6.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "storybook": "11.0.0-beta.5",

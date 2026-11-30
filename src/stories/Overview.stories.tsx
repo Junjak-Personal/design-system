@@ -3,7 +3,11 @@ import { Icon } from '@iconify/react'
 import arrow from '@iconify-icons/material-symbols/arrow-outward-rounded'
 import web from '@iconify-icons/material-symbols/web-asset-rounded'
 import phone from '@iconify-icons/material-symbols/phone-iphone'
+import settings from '@iconify-icons/material-symbols/settings-outline'
+import book from '@iconify-icons/material-symbols/menu-book-outline'
 import desktop from '@iconify-icons/material-symbols/desktop-mac-outline'
+import article from '@iconify-icons/material-symbols/article-outline'
+import note from '@iconify-icons/material-symbols/edit-note'
 import { Button } from '../components/ui/button'
 import { useLocale } from '../locale'
 import { version, devDependencies } from '../../package.json'
@@ -14,13 +18,21 @@ const surfaces = [
     ko: '제품 소개와 다운로드', en: 'Product introduction and downloads', ja: '製品紹介とダウンロード' },
   { title: 'App', id: 'examples-app-daily-quiz--default', icon: phone,
     ko: '일일 퀴즈와 정답 확인', en: 'Daily quiz and answer review', ja: 'デイリークイズと答え合わせ' },
+  { title: 'NiVoca Settings', id: 'examples-app-settings--default', icon: settings,
+    ko: '앱 환경설정과 퀴즈 구성', en: 'App and quiz preferences', ja: 'アプリ設定とクイズの設定' },
+  { title: 'NiVoca Word Detail', id: 'examples-app-word-detail--default', icon: book,
+    ko: '단어 탐색과 예문 보기', en: 'Browse words and usage examples', ja: '単語の移動と例文の確認' },
   { title: 'Desktop', id: 'examples-desktop-game-ocr--default', icon: desktop,
     ko: '게임 OCR과 단어 저장', en: 'Game OCR and vocabulary capture', ja: 'ゲームOCRと単語の保存' },
+  { title: 'Jun Devlog', id: 'examples-blog-jun-devlog--default', icon: article,
+    ko: '터미널과 애니메이션 헤드라인', en: 'Terminal and animated headline', ja: 'ターミナルと見出しのアニメーション' },
+  { title: 'Personal Memo', id: 'examples-app-personal-memo--default', icon: note,
+    ko: '문서 목차와 저장 상태', en: 'Document outline and save status', ja: '文書の目次と保存状態' },
 ] as const
 const copy = {
-  ko: { intro: 'NiVoca에서 다듬은 폼, 앱 탐색, 프로모션 섹션을 내 제품의 테마로 조립하세요.', use: '다른 앱에 적용하기', components: '컴포넌트 바로가기', examples: 'NiVoca 적용 예제', stack: '개발 환경', type: '서체 견본' },
-  en: { intro: 'Build forms, app navigation, and promotion pages with patterns from NiVoca and your own product theme.', use: 'Use in another app', components: 'Explore components', examples: 'NiVoca examples', stack: 'Toolchain', type: 'Type specimen' },
-  ja: { intro: 'NiVoca で培ったフォーム、ナビゲーション、プロモーションの部品を、自分の製品のテーマで組み立てられます。', use: '別のアプリで使う', components: 'コンポーネント', examples: 'NiVoca の使用例', stack: '開発環境', type: '書体見本' },
+  ko: { intro: 'NiVoca, Jun Devlog, Personal Memo에서 쓰는 요소를 내 제품의 테마로 조립하세요.', use: '다른 앱에 적용하기', components: '컴포넌트 바로가기', examples: '제품별 적용 예제', stack: '개발 환경', type: '서체 견본' },
+  en: { intro: 'Build with patterns from NiVoca, Jun Devlog, and Personal Memo in your own product theme.', use: 'Use in another app', components: 'Explore components', examples: 'Product examples', stack: 'Toolchain', type: 'Type specimen' },
+  ja: { intro: 'NiVoca、Jun Devlog、Personal Memo の部品を、自分の製品のテーマで組み立てられます。', use: '別のアプリで使う', components: 'コンポーネント', examples: '製品別の使用例', stack: '開発環境', type: '書体見本' },
 }
 const shortcuts = [
   { label: 'Header', id: 'ui-layout-header--default' },
@@ -30,6 +42,11 @@ const shortcuts = [
   { label: 'Date Range Picker', id: 'ui-form-date-range-picker--default' },
   { label: 'Data Table', id: 'ui-data-data-table--default' },
   { label: 'Description List', id: 'ui-data-description-list--default' },
+  { label: 'Tooltip', id: 'ui-overlay-tooltip--default' },
+  { label: 'Scroll Motion', id: 'ui-motion-scroll--default' },
+  { label: 'Entrance Motion', id: 'ui-motion-entrance--default' },
+  { label: 'Theme Builder', id: 'guidelines-theme-builder--default' },
+  { label: 'Charts', id: 'ui-data-charts--default' },
 ]
 const versions = [['React', devDependencies.react], ['TypeScript', devDependencies.typescript], ['Vite+', devDependencies['vite-plus']], ['Storybook', devDependencies.storybook]]
 
@@ -70,7 +87,7 @@ function Overview() {
         <div className={styles.grid}>
           {surfaces.map(surface => {
             return (
-              <a key={surface.title} className={styles.link} target="_top" href={href(surface.id)} data-testid={'overview-example-open-' + surface.title.toLowerCase()}>
+              <a key={surface.title} className={styles.link} target="_top" href={href(surface.id)} data-testid={'overview-example-open-' + surface.title.toLowerCase().replaceAll(' ', '-')}>
                 <span className={styles.icon}><Icon icon={surface.icon} /></span>
                 <span><strong>{surface.title}</strong><small>{surface[locale]}</small></span>
                 <Icon className={styles.arrow} icon={arrow} />

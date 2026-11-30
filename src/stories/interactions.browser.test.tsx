@@ -1,5 +1,8 @@
 import { afterEach, beforeAll, expect, test } from 'vite-plus/test'
 import { userEvent, waitFor, within } from 'storybook/test'
+import { createRoot } from 'react-dom/client'
+import { flushSync } from 'react-dom'
+import { ScrollProgress } from '../components/motion'
 import { composeStories, setProjectAnnotations } from '@storybook/react-vite'
 import preview from '../../.storybook/preview'
 import * as search from '../components/forms/search.stories'
@@ -16,6 +19,9 @@ import * as data from '../components/data/data-table.stories'
 import * as header from '../components/layout/header.stories'
 import * as footer from '../components/layout/footer.stories'
 
+import * as scrollMotion from '../components/motion/scroll.stories'
+import * as entranceMotion from '../components/motion/entrance.stories'
+
 const annotations = setProjectAnnotations([preview])
 const { CommitAndClear } = composeStories(search)
 const { SaveAndRestore } = composeStories(settings)
@@ -23,13 +29,16 @@ const { Navigation } = composeStories(shell)
 const { Focus } = composeStories(dialog)
 const { Default: DailyQuiz } = composeStories(quiz)
 const { Default: ThemeGuide } = composeStories(theme)
-const { CalendarSelection } = composeStories(dates)
+const { CalendarSelection, MonthAndYear } = composeStories(dates)
 const { RangeBounds } = composeStories(ranges)
 const { FractionalStep } = composeStories(numbers)
 const { SelectAvailable } = composeStories(checkboxes)
 const { SortAndFilter } = composeStories(data)
 const { Compact: CompactHeader } = composeStories(header)
 const { Compact: CompactFooter } = composeStories(footer)
+
+const { Default: ScrollMotion } = composeStories(scrollMotion)
+const { Default: EntranceMotion } = composeStories(entranceMotion)
 
 beforeAll(annotations.beforeAll)
 afterEach(() => document.body.replaceChildren())
@@ -107,4 +116,79 @@ test('number inputs step by the configured fraction', async () => {
 
 test('select all preserves disabled choices', async () => {
   await SelectAvailable.run()
+})
+
+test('scrolling reveals each page once and keeps reading progress in sync after replay', async () => {
+  await ScrollMotion.run()
+  const canvas = within(document.body)
+  const reader = canvas.getByTestId('motion-reader-scroll')
+  const last = canvas.getByTestId('motion-word-reveal-2')
+  const progress = canvas.getByRole('progressbar', { name: '단어장 읽기 진행률' })
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  expect(reader.scrollHeight).toBeGreaterThan(reader.clientHeight)
+  await waitFor(() => expect(last.dataset.state).toBe(reduced ? 'visible' : 'pending'))
+  expect(progress.getAttribute('aria-valuenow')).toBe('0')
+
+  reader.scrollTop = (reader.scrollHeight - reader.clientHeight) / 2
+  await waitFor(() => expect(progress.getAttribute('aria-valuenow')).toBe('50'))
+  reader.scrollTop = reader.scrollHeight
+  await waitFor(() => {
+    expect(last.dataset.state).toBe('visible')
+    expect(progress.getAttribute('aria-valuenow')).toBe('100')
+  })
+  reader.scrollTop = 0
+  await waitFor(() => expect(progress.getAttribute('aria-valuenow')).toBe('0'))
+  expect(last.dataset.state).toBe('visible')
+
+  await userEvent.click(canvas.getByTestId('motion-scroll-replay'))
+  await waitFor(() => expect(canvas.getByTestId('motion-word-reveal-2').dataset.state).toBe(reduced ? 'visible' : 'pending'))
+})
+
+test('an entrance can change effect and replay without moving focus', async () => {
+  await EntranceMotion.run()
+  const canvas = within(document.body)
+  const scale = canvas.getByTestId('motion-effect-select-scale')
+  await userEvent.click(scale)
+  expect(scale.getAttribute('aria-pressed')).toBe('true')
+  const card = canvas.getByTestId('motion-card-preview')
+  expect(card.dataset.effect).toBe('scale')
+  const replay = canvas.getByTestId('motion-entrance-replay')
+  await userEvent.click(replay)
+  expect(canvas.getByTestId('motion-card-preview')).not.toBe(card)
+  expect(document.activeElement).toBe(replay)
+})
+
+
+test('document progress measures new content even when the reader stays still', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  try {
+    flushSync(() => root.render(<ScrollProgress label="읽기 진행률" />))
+    const progress = within(host).getByRole('progressbar')
+    const page = document.scrollingElement
+    if (!page) throw Error('Expected a scrolling document')
+    const chapter = document.body.appendChild(document.createElement('article'))
+    chapter.style.height = window.innerHeight * 3 + 'px'
+    window.scrollTo({ top: page.scrollHeight, behavior: 'instant' })
+    await waitFor(() => expect(progress.getAttribute('aria-valuenow')).toBe('100'))
+    const position = window.scrollY
+    expect(position).toBeGreaterThan(0)
+    chapter.style.height = chapter.offsetHeight * 2 + 'px'
+    await waitFor(() => {
+      const expected = Math.round(100 * position / (page.scrollHeight - page.clientHeight))
+      expect(expected).toBeGreaterThan(0)
+      expect(expected).toBeLessThan(100)
+      expect(progress.getAttribute('aria-valuenow')).toBe(String(expected))
+    })
+    chapter.remove()
+    await waitFor(() => expect(progress.getAttribute('aria-valuenow')).toBe('100'))
+  } finally {
+    root.unmount()
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+})
+
+
+test('the year and month grids navigate before committing a day', async () => {
+  await MonthAndYear.run()
 })

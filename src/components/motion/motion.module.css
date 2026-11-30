@@ -1,0 +1,68 @@
+.entrance, .reveal {
+  --entry-delay: 0ms;
+  --entry-transform: none;
+  --entry-duration: var(--ds-motion-fade);
+}
+
+.entrance[data-effect="rise"], .reveal[data-effect="rise"] {
+  --entry-transform: translateY(var(--ds-motion-rise-distance));
+  --entry-duration: var(--ds-motion-rise);
+}
+
+.entrance[data-effect="scale"], .reveal[data-effect="scale"] {
+  --entry-transform: scale(.96);
+  --entry-duration: var(--ds-motion-scale);
+}
+
+.reveal[data-effect="rise"] { --entry-transform: translateY(var(--ds-motion-reveal-distance)); }
+.reveal[data-delay-step="1"] { --entry-delay: var(--ds-motion-stagger); }
+.reveal[data-delay-step="2"] { --entry-delay: calc(2 * var(--ds-motion-stagger)); }
+.reveal[data-delay-step="3"] { --entry-delay: calc(3 * var(--ds-motion-stagger)); }
+
+@keyframes enter {
+  from { opacity: 0; transform: var(--entry-transform); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .entrance:not(:focus-within) {
+    transition: opacity var(--entry-duration) var(--ds-motion-ease-out),
+      transform var(--entry-duration) var(--ds-motion-ease-out);
+    @starting-style {
+      opacity: 0;
+      transform: var(--entry-transform);
+    }
+  }
+  .reveal[data-state="pending"]:not(:focus-within) { opacity: 0; }
+  .entering:not(:focus-within) {
+    animation: enter var(--ds-motion-reveal) var(--ds-motion-ease-reveal) var(--entry-delay) backwards;
+  }
+}
+
+.progress {
+  height: .25rem;
+  overflow: hidden;
+  border-radius: var(--ds-radius-badge);
+  background: var(--secondary);
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-foreground);
+  transform-origin: left;
+}
+
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root y)) {
+    .progress[data-source="document"] .fill {
+      animation: reading-progress auto linear both;
+      animation-timeline: scroll(root y);
+    }
+  }
+}

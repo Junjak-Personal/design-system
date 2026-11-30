@@ -3,6 +3,7 @@ import edit from '@iconify-icons/material-symbols/edit-outline'
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from './button'
+import { Tooltip } from './tooltip'
 import { useLocale } from '../../locale'
 
 const labels = {
@@ -28,7 +29,9 @@ export const Actions: Story = {
     const text = labels[useLocale()]
     const [value, setValue] = useState('')
     return <div className="grid gap-4"><div className="flex flex-wrap items-center justify-end gap-2">
-      <Button variant="ghost" size="icon" aria-label={text.edit} title={text.edit} data-testid="actions-edit-open" onClick={() => setValue(text.edit)}><Icon icon={edit} /></Button>
+      <Tooltip content={text.edit}>
+        <Button variant="ghost" size="icon" aria-label={text.edit} data-testid="actions-edit-open" onClick={() => setValue(text.edit)}><Icon icon={edit} aria-hidden="true" /></Button>
+      </Tooltip>
       <Button variant="outline" data-testid="actions-edit-cancel" onClick={() => setValue('')}>{text.cancel}</Button>
       <Button data-testid="actions-edit-save" onClick={() => setValue(text.saved)}>{text.save}</Button>
     </div><output className="min-h-5 text-end text-sm text-muted-foreground">{value}</output></div>

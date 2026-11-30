@@ -1,0 +1,37 @@
+.headline {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.35rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.run, .glyph { display: inline-block; }
+.run { max-inline-size: 100%; }
+
+.terminal { overflow: hidden; border: 1px solid var(--border); border-radius: var(--ds-radius-card); background: var(--card); }
+.bar { display: flex; align-items: center; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--border); }
+.bar i { width: .5rem; height: .5rem; border-radius: 50%; background: #e34f49; }
+.bar i:nth-child(2) { background: #e8a729; }
+.bar i:nth-child(3) { background: #3d9c62; }
+.transcript { margin: 0; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.65 ui-monospace, monospace; }
+.lineText { display: inline-block; max-inline-size: 100%; vertical-align: top; }
+.line[data-kind='success'] { color: var(--success); }
+.line[data-kind='info'] { color: var(--accent-foreground); }
+.line[data-kind='output'] { color: var(--muted-foreground); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .glyph { animation: pullUp 300ms ease-out backwards; }
+  .headline[data-direction='left'] .glyph { animation-name: slideLeft; }
+  .lineText { animation: lineIn 250ms ease-out backwards; }
+  .line:is([data-kind='command'], [data-kind='output']) .lineText {
+    animation-name: typeIn;
+    animation-duration: 480ms;
+    animation-timing-function: steps(var(--type-steps), end);
+  }
+}
+@keyframes pullUp { from { opacity: 0; transform: translateY(20px); } }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(20px); } }
+@keyframes lineIn { from { opacity: 0; transform: translateY(-5px); } }
+@keyframes typeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

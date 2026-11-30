@@ -24,6 +24,15 @@ describe('date picker calendar values', () => {
     expect(new Set(cells.filter(Boolean)).size).toBe(29)
     expect(monthGrid('0001-01-01').filter(Boolean)[0]).toBe('0001-01-01')
   })
+  it('includes adjacent months in a six-week range grid and stops at supported year limits', () => {
+    const options = { adjacent: true, fixedWeeks: true }
+    const february = monthGrid('2024-02-29', options)
+    expect(february).toHaveLength(42)
+    expect(february[0]).toBe('2024-01-28')
+    expect(february.at(-1)).toBe('2024-03-09')
+    expect(monthGrid('0001-01-01', options)[0]).toBe('')
+    expect(monthGrid('9999-12-31', options).at(-1)).toBe('')
+  })
   it('treats both range boundaries as selectable and clamps keyboard movement', () => {
     const min = '2026-01-15', max = '2026-01-18'
     expect([min,max].every(day => withinBounds(day, min, max))).toBe(true)

@@ -1,0 +1,25 @@
+.outline {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  width: min(20rem, calc(100vw - 2rem));
+  overflow: auto;
+  padding: .5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--ds-radius-card);
+  color: var(--foreground);
+  background: var(--card);
+  box-shadow: 0 .5rem 1.5rem #0002;
+}
+
+@supports (position-area: block-end span-inline-start) {
+  .outline {
+    inset: auto;
+    margin: .25rem 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline;
+    justify-self: end;
+  }
+}

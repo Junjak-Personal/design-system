@@ -4,6 +4,7 @@ import eye from '@iconify-icons/material-symbols/visibility-outline'
 import eyeOff from '@iconify-icons/material-symbols/visibility-off-outline'
 import { Button } from '../../components/ui/button'
 import { Card } from '../../components/ui/card'
+import { Tooltip } from '../../components/ui/tooltip'
 import type { Locale } from '../../locale'
 import { copy } from './copy'
 
@@ -27,12 +28,14 @@ export function WordCard({ locale, term, reading, meaning, showReading = false, 
       <div className="flex min-h-8 items-center justify-between gap-3">
         <span lang="ja" className="text-base font-semibold">{term}</span>
         {!(showReading && showMeaning) && (
-          <Button type="button" variant="ghost" size="icon" className="size-8 rounded-lg border border-border"
-            aria-expanded={revealed} aria-label={toggleLabel} title={toggleLabel}
-            aria-controls={detailsId} data-testid="word-card-detail-toggle"
-            onClick={() => setRevealed(!revealed)}>
-            <Icon icon={revealed ? eyeOff : eye} aria-hidden="true" />
-          </Button>
+          <Tooltip content={toggleLabel}>
+            <Button type="button" variant="ghost" size="icon" className="size-8 rounded-lg border border-border"
+              aria-expanded={revealed} aria-label={toggleLabel}
+              aria-controls={detailsId} data-testid="word-card-detail-toggle"
+              onClick={() => setRevealed(!revealed)}>
+              <Icon icon={revealed ? eyeOff : eye} aria-hidden="true" />
+            </Button>
+          </Tooltip>
         )}
       </div>
       <div id={detailsId} hidden={!revealed && !showReading && !showMeaning} className="space-y-1 pt-1 ps-6">

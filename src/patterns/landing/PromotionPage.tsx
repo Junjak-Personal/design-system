@@ -60,7 +60,7 @@ export function NivocaPromotionPage({ locale }: { locale: Locale }) {
         <LandingHero locale={locale} />
         {(['dictionary', 'quiz'] as const).map((key) => {
           const [label, heading, before, emphasis, after, alt] = text[key]
-          return <PromotionFeature key={key} id={id + (key === 'dictionary' ? '-features' : '-quiz')}
+          return <PromotionFeature reveal key={key} id={id + (key === 'dictionary' ? '-features' : '-quiz')}
             label={label} heading={heading} description={<>{before}<strong>{emphasis}</strong>{after}</>}
             mediaPosition={key === 'dictionary' ? 'end' : 'start'}
             media={<DeviceFrame><img src={key === 'dictionary' ? dictionary : quiz} alt={alt}
