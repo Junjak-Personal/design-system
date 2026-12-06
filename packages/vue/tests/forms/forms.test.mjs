@@ -8,6 +8,9 @@ test('Vue form controls hydrate, preserve drafts and submit named values', async
   const root = fileURLToPath(new URL('../../', import.meta.url))
   const server = await createServer({
     root, configFile: root + 'vite.config.ts', logLevel: 'error',
+    // The fixture serves HTML through middleware, so Vite cannot discover its client entry from disk.
+    optimizeDeps: { entries: ['tests/forms/client.ts'] },
+    resolve: { dedupe: ['vue'] },
     server: { host: '127.0.0.1', port: 0 },
     plugins: [{
       name: 'vue-form-fixture',
@@ -36,7 +39,7 @@ test('Vue form controls hydrate, preserve drafts and submit named values', async
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', msg => { if (/hydration.*mismatch/i.test(msg.text())) errors.push(msg.text()) })
   await page.goto(url)
-  await page.waitForFunction(() => document.querySelector('#app')?.__vue_app__)
+  await page.waitForFunction(() => document.querySelector('#app')?.__vue_app__, undefined, { timeout: 30000 })
   const testId = id => page.getByTestId(id)
   const values = name => page.locator('#choices').evaluate((form, key) => new FormData(form).getAll(key), name)
 
