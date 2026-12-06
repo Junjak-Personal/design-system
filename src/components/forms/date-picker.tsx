@@ -33,7 +33,7 @@ export function DatePicker({ name, label, value, onValueChange, min = '0001-01-0
     disabled={disabled || min > max} readOnly={readOnly} required={required} description={description}
     error={error ?? invalid} describedBy={input['aria-describedby']} invalid={input['aria-invalid']}
     onClear={clearable ? () => onValueChange('') : undefined}
-    formInputs={<input data-testid={'form-' + name + '-input'} {...input} name={name} id={id} type="date" value={value} min={min} max={max} required={required}
+    formInputs={<input data-ds-custom data-testid={'form-' + name + '-input'} {...input} name={name} id={id} type="date" value={value} min={min} max={max} required={required}
       readOnly={readOnly} disabled={disabled} lang={locale} aria-label={input['aria-label'] ?? label}
       aria-invalid={error || invalid ? true : input['aria-invalid']} aria-describedby={descriptions || undefined}
       className={cn(styles.nativeInput, className)}

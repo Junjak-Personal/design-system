@@ -1,0 +1,14 @@
+.viewport { min-inline-size: 0; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.row[aria-hidden] { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .viewport { overflow: hidden; }
+  .track { display: flex; direction: ltr; }
+  .row, .row[aria-hidden] {
+    display: flex; flex: none; flex-wrap: nowrap; min-width: 100%; width: max-content;
+    justify-content: space-around; padding-inline-end: .5rem;
+    animation: drift 24s linear infinite;
+  }
+  .viewport[data-paused="true"] .row, .viewport:hover .row { animation-play-state: paused; }
+}
+@keyframes drift { to { transform: translateX(-100%); } }

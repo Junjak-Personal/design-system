@@ -92,8 +92,8 @@ export function WordDetail({ locale, state, onBack, headerActions }: WordDetailP
   const text = labels[locale]
   const [revealed, setRevealed] = useState(true)
   const heading = <AppHeader title={text.title} actions={headerActions} leading={
-    <Tooltip content={text.back}><Button variant="ghost" size="icon" aria-label={text.back} onClick={onBack}
-      data-testid="word-detail-list-open"><Icon icon={back} aria-hidden="true" /></Button></Tooltip>
+    <Tooltip content={text.back}><Button variant="ghost" size="icon-touch" aria-label={text.back} onClick={onBack}
+      data-testid="word-detail-list-open"><Icon icon={back} className="rtl:rotate-180" aria-hidden="true" /></Button></Tooltip>
   } />
   if (state.kind !== 'ready') return <article lang={locale} className="mx-auto max-w-2xl rounded-xl border bg-card">
     {heading}

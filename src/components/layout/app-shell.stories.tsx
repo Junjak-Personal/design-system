@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Icon } from '@iconify/react'
@@ -8,7 +8,7 @@ import add from '@iconify-icons/material-symbols/add'
 import { useLocale } from '../../locale'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
-import { AppHeader, AppShell, ActionBar } from './app-shell'
+import { AppHeader, AppShell } from './app-shell'
 import { AdaptiveDialog } from './adaptive-dialog'
 import { FeedbackState } from './feedback-state'
 
@@ -19,6 +19,7 @@ const copy = {
 }
 
 function Library() {
+  const formId = useId()
   const text = copy[useLocale()]
   const [active, setActive] = useState<'read' | 'archive'>('read')
   const [custom, setCustom] = useState<string[]>([])
@@ -46,8 +47,11 @@ function Library() {
           </article>
         )) : <FeedbackState kind="empty" title={active === 'archive' ? text.empty : text.emptyRead} />}
       </div>
-      <AdaptiveDialog open={editing} onOpenChange={setEditing} title={text.add} closeLabel={text.close}>
-        <form className="grid gap-4" onSubmit={event => {
+      <AdaptiveDialog open={editing} onOpenChange={setEditing} title={text.add} closeLabel={text.close} footer={<>
+        <Button type="button" variant="outline" data-testid="library-editor-cancel" onClick={() => setEditing(false)}>{text.cancel}</Button>
+        <Button type="submit" form={formId} disabled={!draft.trim()} data-testid="library-editor-save">{text.save}</Button>
+      </>}>
+        <form id={formId} className="grid gap-4" onSubmit={event => {
           event.preventDefault()
           if (!draft.trim()) return
           setCustom(previous => [...previous, draft.trim()])
@@ -57,8 +61,6 @@ function Library() {
           <label className="grid gap-2 text-sm font-medium">{text.title}
             <Input required value={draft} onChange={event => setDraft(event.target.value)} data-testid="library-title-input" />
           </label>
-          <ActionBar secondary={<Button type="button" variant="outline" data-testid="library-editor-cancel" onClick={() => setEditing(false)}>{text.cancel}</Button>}
-            primary={<Button type="submit" disabled={!draft.trim()} data-testid="library-editor-save">{text.save}</Button>} />
         </form>
       </AdaptiveDialog>
     </AppShell>

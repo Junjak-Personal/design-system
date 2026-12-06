@@ -26,7 +26,30 @@
   .label { display: block; font-size: .875rem; }
 }
 .dialog { position: fixed; inset: 0; width: min(28rem, calc(100% - 2rem)); max-height: min(84dvh, 48rem); margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--card); color: var(--foreground); overflow: auto; overscroll-behavior: contain; }
+.dialog[open] { display: flex; flex-direction: column; }
 .dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgb(0 0 0 / .48); }
 @media (max-width: 639px) {
   .dialog[data-variant='sheet'] { inset: auto 0 0; width: 100%; max-width: none; padding-bottom: env(safe-area-inset-bottom); border-radius: 20px 20px 0 0; }
+}
+
+.stickyActions {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  container: action-bar / inline-size;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background: var(--background);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+}
+@container action-bar (max-width: 30rem) {
+  .actionGroup { padding: .75rem 1rem; }
+  .actionGroup > [data-slot="button"] {
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    height: auto;
+    flex: 1 1 7rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }

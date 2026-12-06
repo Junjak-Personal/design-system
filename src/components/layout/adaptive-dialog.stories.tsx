@@ -1,11 +1,10 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fireEvent, waitFor } from 'storybook/test'
 import { useLocale } from '../../locale'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { AdaptiveDialog } from './adaptive-dialog'
-import { ActionBar } from './app-shell'
 
 const copy = {
   ko: { name: '서재 이름', defaultName: '나의 서재', open: '이름 변경', cancel: '취소', save: '저장', close: '닫기' },
@@ -13,6 +12,7 @@ const copy = {
   ja: { name: '本棚の名前', defaultName: '私の本棚', open: '名前を変更', cancel: 'キャンセル', save: '保存', close: '閉じる' },
 }
 function Rename({ variant = 'sheet' }: { variant?: 'sheet' | 'dialog' }) {
+  const formId = useId()
   const text = copy[useLocale()]
   const [name, setName] = useState('')
   const [open, setOpen] = useState(false)
@@ -22,8 +22,11 @@ function Rename({ variant = 'sheet' }: { variant?: 'sheet' | 'dialog' }) {
       <span data-testid="dialog-name-output">{name || text.defaultName}</span>
       <Button type="button" variant="outline" data-testid="dialog-name-open"
         onClick={() => { setDraft(name || text.defaultName); setOpen(true) }}>{text.open}</Button>
-      <AdaptiveDialog open={open} onOpenChange={setOpen} title={text.open} closeLabel={text.close} variant={variant}>
-        <form className="grid gap-4" onSubmit={event => {
+      <AdaptiveDialog open={open} onOpenChange={setOpen} title={text.open} closeLabel={text.close} variant={variant} footer={<>
+        <Button type="button" variant="outline" data-testid="dialog-name-cancel" onClick={() => setOpen(false)}>{text.cancel}</Button>
+        <Button type="submit" form={formId} disabled={!draft.trim()} data-testid="dialog-name-save">{text.save}</Button>
+      </>}>
+        <form id={formId} className="grid gap-4" onSubmit={event => {
           event.preventDefault()
           if (!draft.trim()) return
           setName(draft.trim())
@@ -32,8 +35,6 @@ function Rename({ variant = 'sheet' }: { variant?: 'sheet' | 'dialog' }) {
           <label className="grid gap-2 text-sm">{text.name}
             <Input required value={draft} onChange={event => setDraft(event.target.value)} data-testid="dialog-name-input" />
           </label>
-          <ActionBar secondary={<Button type="button" variant="outline" data-testid="dialog-name-cancel" onClick={() => setOpen(false)}>{text.cancel}</Button>}
-            primary={<Button type="submit" disabled={!draft.trim()} data-testid="dialog-name-save">{text.save}</Button>} />
         </form>
       </AdaptiveDialog>
     </div>

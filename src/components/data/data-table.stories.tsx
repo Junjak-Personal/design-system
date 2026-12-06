@@ -33,7 +33,7 @@ function EditionTable({ start = 'ready', richCells = false }: { start?: 'ready' 
   const rows = useMemo(() => phase === 'empty' ? [] : titles.filter(row => row.name.toLowerCase().includes(appliedQuery.toLowerCase())), [phase, appliedQuery])
   return <section className="mx-auto grid w-full max-w-3xl gap-5 p-4 sm:p-6">
     <h1 className="text-2xl font-bold tracking-tight">{copy.title}</h1>
-    <SearchField name="editions" label={copy.search} submitLabel={copy.submit} clearLabel={copy.clear} searchInput={searchInput}
+    <SearchField name="editions" label={copy.search} submitLabel={copy.submit} clearLabel={copy.clear} searchInput={searchInput} appliedQuery={appliedQuery}
       onSearchInputChange={setSearchInput} onSearch={query => { setAppliedQuery(query); setPage(1) }} />
     <DataTable caption={copy.title} columns={columns} getRowKey={row => row.id}
       state={phase === 'loading' ? { kind: 'loading' } : phase === 'error' ? { kind: 'error', message: copy.error, onRetry: () => setPhase('ready') } : { kind: 'ready', rows }}

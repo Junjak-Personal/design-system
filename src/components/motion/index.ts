@@ -1,1 +1,5 @@
 export { MotionEntrance, ScrollReveal, ScrollProgress, type MotionEffect, type MotionEntranceProps, type ScrollRevealProps, type ScrollProgressProps } from './motion'
+export { CountUp, type CountUpProps } from './count-up'
+export { transitionView } from './view-transition'
+export { MotionHighlight } from './motion'
+export { Marquee } from './marquee'

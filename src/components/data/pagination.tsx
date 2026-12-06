@@ -29,7 +29,7 @@ export function Pagination({ total, page, pageSize, pageSizes, onChange }: Pagin
     <div className="flex flex-wrap items-center gap-3">
       <output className="tabular-nums text-muted-foreground">{count ? start + 1 : 0}–{end} / {count}</output>
       {sizes && <label className="flex items-center gap-2 text-muted-foreground">{copy.size}
-        <select value={size} className="min-h-9 rounded-md border border-input bg-background px-2 text-foreground" data-testid="pagination-size-select"
+        <select value={size} className="ds-control min-h-9 rounded-md border border-input bg-background px-2 text-foreground" data-testid="pagination-size-select"
           onChange={event => onChange(1, Number(event.currentTarget.value))}>{sizes.map(item => <option key={item}>{item}</option>)}</select>
       </label>}
     </div>

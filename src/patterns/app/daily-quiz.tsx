@@ -6,29 +6,10 @@ import cross from '@iconify-icons/material-symbols/cancel-outline'
 import { Button } from '../../components/ui/button'
 import type { Locale } from '../../locale'
 import { copy } from './copy'
-import type { WordCardProps } from './word-card'
 import styles from './quiz.module.css'
 
-export type QuizChoice = Pick<WordCardProps, 'term' | 'reading' | 'meaning'>
-
-export type ClozeQuestion = {
-  id: string
-  before: string
-  after: string
-  reading: string
-  meaning: string
-  choices: readonly [QuizChoice, QuizChoice, QuizChoice]
-  correctIndex: 0 | 1 | 2
-}
-
-export type QuizRating = 'again' | 'good' | 'easy'
-
-export type DailyQuizState =
-  | { kind: 'loading' }
-  | { kind: 'error'; onRetry: () => void }
-  | { kind: 'empty' }
-  | { kind: 'question'; question: ClozeQuestion; position: number; total: number; onRate: (rating: QuizRating) => void }
-  | { kind: 'complete'; counts: Record<QuizRating, number>; onRestart: () => void }
+import type { DailyQuizState, ClozeQuestion, QuizRating } from './quiz-types'
+export type { DailyQuizState, ClozeQuestion, QuizRating, QuizChoice } from './quiz-types'
 
 export function ClozeQuizCard({ question, locale, onRate }: {
   question: ClozeQuestion

@@ -7,12 +7,8 @@ import { useLocale } from '../../locale'
 import { Button } from '../ui/button'
 import styles from './documents.module.css'
 
-export interface OutlineEntry {
-  id: string
-  title: string
-  level: 1 | 2 | 3 | 4 | 5 | 6
-  foldable?: boolean
-}
+import type { OutlineEntry } from './outline-entry'
+export type { OutlineEntry } from './outline-entry'
 
 export interface DocumentOutlineProps {
   entries: readonly OutlineEntry[]
@@ -24,11 +20,7 @@ export interface DocumentOutlineProps {
   disabled?: boolean
 }
 
-const copy = {
-  ko: { title: '목차·접기', nav: '문서 목차', all: '모두 펼치기', fold: '접기', expand: '펼치기' },
-  en: { title: 'Outline and folding', nav: 'Document outline', all: 'Expand all', fold: 'Collapse', expand: 'Expand' },
-  ja: { title: '目次・折りたたみ', nav: '文書の目次', all: 'すべて展開', fold: '折りたたむ', expand: '展開' },
-}
+import { copy } from './document-outline-copy'
 
 export function DocumentOutline({ entries, activeId, collapsedIds, onToggle, onExpandAll, onNavigate, disabled }: DocumentOutlineProps) {
   const id = useId()

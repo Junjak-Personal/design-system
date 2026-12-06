@@ -6,6 +6,7 @@ import { ScrollProgress } from '../components/motion'
 import { composeStories, setProjectAnnotations } from '@storybook/react-vite'
 import preview from '../../.storybook/preview'
 import * as search from '../components/forms/search.stories'
+import * as filters from '../components/forms/filter-chip.stories'
 import * as settings from '../components/forms/settings.stories'
 import * as shell from '../components/layout/app-shell.stories'
 import * as dialog from '../components/layout/adaptive-dialog.stories'
@@ -17,6 +18,7 @@ import * as numbers from '../components/forms/number-input.stories'
 import * as checkboxes from '../components/forms/checkbox-list.stories'
 import * as data from '../components/data/data-table.stories'
 import * as header from '../components/layout/header.stories'
+import * as layout from '../components/layout/page-layout.stories'
 import * as footer from '../components/layout/footer.stories'
 
 import * as scrollMotion from '../components/motion/scroll.stories'
@@ -24,6 +26,7 @@ import * as entranceMotion from '../components/motion/entrance.stories'
 
 const annotations = setProjectAnnotations([preview])
 const { CommitAndClear } = composeStories(search)
+const { RecoverResults } = composeStories(filters)
 const { SaveAndRestore } = composeStories(settings)
 const { Navigation } = composeStories(shell)
 const { Focus } = composeStories(dialog)
@@ -35,6 +38,7 @@ const { FractionalStep } = composeStories(numbers)
 const { SelectAvailable } = composeStories(checkboxes)
 const { SortAndFilter } = composeStories(data)
 const { Compact: CompactHeader } = composeStories(header)
+const { SkipNavigation } = composeStories(layout)
 const { Compact: CompactFooter } = composeStories(footer)
 
 const { Default: ScrollMotion } = composeStories(scrollMotion)
@@ -42,6 +46,9 @@ const { Default: EntranceMotion } = composeStories(entranceMotion)
 
 beforeAll(annotations.beforeAll)
 afterEach(() => document.body.replaceChildren())
+
+test('clearing conflicting filters preserves the submitted vocabulary query and restores focus', () => RecoverResults.run())
+test('the skip link focuses page content without changing the active hash route', () => SkipNavigation.run())
 
 test('typing leaves the displayed results unchanged until search is committed', async () => {
   await CommitAndClear.run()

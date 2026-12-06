@@ -8,12 +8,15 @@ import book from '@iconify-icons/material-symbols/menu-book-outline'
 import desktop from '@iconify-icons/material-symbols/desktop-mac-outline'
 import article from '@iconify-icons/material-symbols/article-outline'
 import note from '@iconify-icons/material-symbols/edit-note'
+import { CommandPalette } from '../components/navigation'
 import { Button } from '../components/ui/button'
 import { useLocale } from '../locale'
 import { version, devDependencies } from '../../package.json'
 import styles from './overview.module.css'
 
 const surfaces = [
+  { title: 'Shared Notebook', id: 'examples-app-shared-notebook--default', icon: book,
+    ko: '태그 편집, 공유 상태와 편집자', en: 'Tag editing, sharing status, and editors', ja: 'タグ編集、共有状態と編集者' },
   { title: 'Landing', id: 'examples-landing-promotion-page--default', icon: web,
     ko: '제품 소개와 다운로드', en: 'Product introduction and downloads', ja: '製品紹介とダウンロード' },
   { title: 'App', id: 'examples-app-daily-quiz--default', icon: phone,
@@ -30,11 +33,29 @@ const surfaces = [
     ko: '문서 목차와 저장 상태', en: 'Document outline and save status', ja: '文書の目次と保存状態' },
 ] as const
 const copy = {
-  ko: { intro: 'NiVoca, Jun Devlog, Personal Memo에서 쓰는 요소를 내 제품의 테마로 조립하세요.', use: '다른 앱에 적용하기', components: '컴포넌트 바로가기', examples: '제품별 적용 예제', stack: '개발 환경', type: '서체 견본' },
-  en: { intro: 'Build with patterns from NiVoca, Jun Devlog, and Personal Memo in your own product theme.', use: 'Use in another app', components: 'Explore components', examples: 'Product examples', stack: 'Toolchain', type: 'Type specimen' },
-  ja: { intro: 'NiVoca、Jun Devlog、Personal Memo の部品を、自分の製品のテーマで組み立てられます。', use: '別のアプリで使う', components: 'コンポーネント', examples: '製品別の使用例', stack: '開発環境', type: '書体見本' },
+  ko: { find: '컴포넌트 찾기', intro: 'NiVoca, Jun Devlog, Personal Memo에서 쓰는 요소를 내 제품의 테마로 조립하세요.', use: '다른 앱에 적용하기', components: '컴포넌트 바로가기', examples: '제품별 적용 예제', stack: '개발 환경', type: '서체 견본' },
+  en: { find: 'Find a component', intro: 'Build with patterns from NiVoca, Jun Devlog, and Personal Memo in your own product theme.', use: 'Use in another app', components: 'Explore components', examples: 'Product examples', stack: 'Toolchain', type: 'Type specimen' },
+  ja: { find: 'コンポーネントを探す', intro: 'NiVoca、Jun Devlog、Personal Memo の部品を、自分の製品のテーマで組み立てられます。', use: '別のアプリで使う', components: 'コンポーネント', examples: '製品別の使用例', stack: '開発環境', type: '書体見本' },
 }
 const shortcuts = [
+  { label: 'Route Map', id: 'ui-maps-route-map--walking-route' },
+  { label: 'Contact Fields', id: 'ui-form-input-collection--contact-details' },
+  { label: 'Time · Month · Week · DateTime', id: 'ui-form-input-collection--review-schedule' },
+  { label: 'Choice · Color · File', id: 'ui-form-input-collection--wordbook-preferences' },
+  { label: 'Native HTML Controls', id: 'ui-form-input-collection--native-controls' },
+  { label: 'Input OTP', id: 'ui-patterns-workspace-controls--one-time-code' },
+  { label: 'Alert Dialog', id: 'ui-patterns-workspace-controls--delete-confirmation' },
+  { label: 'Slider', id: 'ui-patterns-workspace-controls--daily-goal-slider' },
+  { label: 'Code Block', id: 'ui-patterns-workspace-controls--copyable-code' },
+  { label: 'Carousel', id: 'ui-patterns-wordbook-showcase--flashcard-carousel' },
+  { label: 'Bento Grid · Marquee · Shimmer Button', id: 'ui-patterns-wordbook-showcase--bento-and-marquee' },
+  { label: 'Tag', id: 'ui-data-tag--default' },
+  { label: 'Tag Input', id: 'ui-form-tag-input--default' },
+  { label: 'Badge', id: 'ui-data-badge--states' },
+  { label: 'Notification Inbox', id: 'ui-feedback-notification-inbox--default' },
+  { label: 'Count Badge', id: 'ui-data-badge--notifications' },
+  { label: 'Status Dot', id: 'ui-data-status-dot--sync-states' },
+  { label: 'Avatar Group', id: 'ui-data-avatar-group--editors' },
   { label: 'Header', id: 'ui-layout-header--default' },
   { label: 'Footer', id: 'ui-layout-footer--default' },
   { label: 'Page Layout', id: 'ui-layout-page-layout--default' },
@@ -43,10 +64,17 @@ const shortcuts = [
   { label: 'Data Table', id: 'ui-data-data-table--default' },
   { label: 'Description List', id: 'ui-data-description-list--default' },
   { label: 'Tooltip', id: 'ui-overlay-tooltip--default' },
+  { label: 'Filter Chip', id: 'ui-form-filter-chip--default' },
+  { label: 'Tabs', id: 'ui-navigation-tabs--default' },
+  { label: 'Snackbar', id: 'ui-feedback-snackbar--undo' },
+  { label: 'Word Transition', id: 'ui-motion-patterns--shared-element' },
+  { label: 'Review Summary', id: 'ui-motion-patterns--review-summary' },
+  { label: 'Answer Feedback', id: 'ui-motion-patterns--answer-feedback' },
   { label: 'Scroll Motion', id: 'ui-motion-scroll--default' },
   { label: 'Entrance Motion', id: 'ui-motion-entrance--default' },
   { label: 'Theme Builder', id: 'guidelines-theme-builder--default' },
   { label: 'Charts', id: 'ui-data-charts--default' },
+  { label: 'Chart Atlas', id: 'ui-data-chart-atlas--bar-chart' },
 ]
 const versions = [['React', devDependencies.react], ['TypeScript', devDependencies.typescript], ['Vite+', devDependencies['vite-plus']], ['Storybook', devDependencies.storybook]]
 
@@ -75,7 +103,10 @@ function Overview() {
         </figure>
       </div>
       <section className={styles.section}>
-        <h2>{text.components}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2>{text.components}</h2><CommandPalette label={text.find} shortcut
+            commands={shortcuts.map(item => ({ ...item, kind: 'link', href: href(item.id), target: '_top' }))} />
+        </div>
         <nav aria-label={text.components} className="flex flex-wrap gap-2">
           {shortcuts.map(({ id, label }) => <Button key={id} variant="outline" size="sm" asChild>
             <a target="_top" data-testid={'overview-component-open-' + id} href={href(id)}>{label}</a>

@@ -28,8 +28,11 @@ test('quiz settings keep saved values, derive card counts, and restore the launc
   await userEvent.click(page.getByTestId('settings-example-open'))
   await userEvent.click(page.getByTestId('settings-example-select-50'))
   expect(page.getAllByText('50% · 15장')).toHaveLength(2)
-  await userEvent.click(page.getByTestId('settings-follow-open'))
-  expect(page.getByText('매일 학습 알림이 켜져 있을 때 적용되는 간격이에요.')).toBeTruthy()
+  const reminder = page.getByTestId('settings-follow-open')
+  const hint = '매일 학습 알림이 켜져 있을 때 적용되는 간격이에요.'
+  expect(document.getElementById(reminder.getAttribute('aria-describedby') ?? '')?.textContent).toBe(hint)
+  await userEvent.click(reminder)
+  expect(within(page.getByRole('dialog')).getByText(hint)).toBeTruthy()
   await userEvent.click(page.getByTestId('settings-follow-select-3'))
   await userEvent.click(page.getByRole('switch', { name: '매일 학습 알림' }))
   await userEvent.click(save)

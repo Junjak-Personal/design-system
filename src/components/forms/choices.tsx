@@ -1,4 +1,4 @@
-import { useId, type ComponentProps } from 'react'
+import { useId, type ComponentProps, type ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 
 type SwitchRowProps = Omit<ComponentProps<'input'>, 'type' | 'role' | 'children'> & {
@@ -23,7 +23,7 @@ export function SwitchRow({ label, description, className, id: suppliedId, 'aria
   )
 }
 
-type Segment<Value extends string> = { value: Value; label: string; disabled?: boolean }
+type Segment<Value extends string> = { value: Value; label: string; disabled?: boolean; icon?: ReactNode }
 
 export function SegmentedControl<Value extends string>({ name, label, value, onValueChange, options, disabled, required }: {
   name: string
@@ -43,7 +43,8 @@ export function SegmentedControl<Value extends string>({ name, label, value, onV
             <input type="radio" name={name} value={option.value} checked={option.value === value}
               disabled={option.disabled} required={required} onChange={() => onValueChange(option.value)}
               data-testid={'form-' + name + '-select-' + index} className="peer sr-only" />
-            <span className="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-4 py-1.5 text-sm font-medium text-muted-foreground peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:opacity-50">
+            <span className="inline-flex min-h-10 items-center gap-2 rounded-md border border-input bg-card px-4 py-1.5 text-sm font-medium text-muted-foreground peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:opacity-50">
+              {option.icon && <span aria-hidden="true" className="inline-flex shrink-0 [&_svg]:size-icon-control">{option.icon}</span>}
               {option.label}
             </span>
           </label>
@@ -51,4 +52,16 @@ export function SegmentedControl<Value extends string>({ name, label, value, onV
       </div>
     </fieldset>
   )
+}
+
+export function ChoiceField({ label, description, type = 'checkbox', id: suppliedId, className, 'aria-describedby': describedBy, ...input }:
+  Omit<ComponentProps<'input'>, 'type' | 'children'> & { type?: 'checkbox' | 'radio'; label: string; description?: string }) {
+  const fallback = useId()
+  const id = suppliedId ?? fallback
+  return <label htmlFor={id} className={cn('flex min-h-11 cursor-pointer items-center gap-3 rounded-md border bg-card px-3 py-2 has-checked:border-ring has-disabled:cursor-not-allowed has-disabled:opacity-60', className)}>
+    <input {...input} id={id} type={type} className="ds-control" data-testid={'form-' + (input.name ?? type) + '-choose-' + (input.value ?? 0)}
+      aria-describedby={[describedBy, description && id + '-hint'].filter(Boolean).join(' ') || undefined} />
+    <span className="grid gap-1"><span className="text-sm font-medium">{label}</span>
+      {description && <small id={id + '-hint'} className="text-muted-foreground">{description}</small>}</span>
+  </label>
 }

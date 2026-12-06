@@ -106,11 +106,11 @@ function OcrExample({ initial = 'ready' }: { initial?: InitialState }) {
         }}>
           <h2 id={heading} className="font-semibold">{copy.destination} · <span lang="ja">{selected}</span></h2>
           <label className="flex cursor-pointer items-center gap-2 rounded-md border border-border p-3">
-            <input type="radio" name="destination" checked={destination === 'word'} onChange={() => setDestination('word')}
+            <input className="ds-control" type="radio" name="destination" checked={destination === 'word'} onChange={() => setDestination('word')}
               data-testid="desktop-destination-word" />{copy.wordOnly}
           </label>
           <label className="flex cursor-pointer items-center gap-2 rounded-md border border-border p-3">
-            <input type="radio" name="destination" checked={destination === 'book'} onChange={() => setDestination('book')}
+            <input className="ds-control" type="radio" name="destination" checked={destination === 'book'} onChange={() => setDestination('book')}
               data-testid="desktop-destination-book" />
             <span>{copy.toBook}<small className="block text-muted-foreground">{copy.exampleBook}</small></span>
           </label>

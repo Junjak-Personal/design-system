@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
+import { revalidateLogic, useForm } from '@tanstack/react-form'
+import { z } from 'zod'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fireEvent } from 'storybook/test'
+import { expect, fireEvent, waitFor } from 'storybook/test'
 import { localeNames, useLocale } from '../../locale'
 import { Button } from '../ui/button'
 import { SegmentedControl, SwitchRow } from './choices'
@@ -10,58 +12,60 @@ import { formCopy } from './story-copy'
 function WorkspaceSettings() {
   const locale = useLocale()
   const copy = formCopy[locale]
-  const [saved, setSaved] = useState<{ name: string; notes: string; language: string; digest: boolean; time: string; spacing: string }>({
+  const schema = z.object({
+    name: z.string().trim().min(1, copy.nameError),
+    notes: z.string(), language: z.string(), digest: z.boolean(), time: z.string(), spacing: z.string(),
+  }).refine(value => !value.digest || value.time !== '', { path: ['time'], message: copy.timeError })
+  const [defaults, setDefaults] = useState<z.input<typeof schema>>(() => ({
     name: '', notes: '', language: locale, digest: false, time: '09:30', spacing: 'comfortable',
-  })
-  const [draft, setDraft] = useState(saved)
-  const [status, setStatus] = useState<'editing' | 'name-error' | 'time-error' | 'saved'>('editing')
+  }))
+  const [wasSaved, setWasSaved] = useState(false)
   const nameRef = useRef<HTMLInputElement>(null)
   const timeRef = useRef<HTMLInputElement>(null)
-
-  function edit<Key extends keyof typeof draft>(key: Key, value: typeof draft[Key]) {
-    setDraft(current => ({ ...current, [key]: value }))
-    if (status === 'saved' ||
-        (status === 'name-error' && key === 'name' && typeof value === 'string' && value.trim()) ||
-        (status === 'time-error' && (key === 'digest' || (key === 'time' && value)))) {
-      setStatus('editing')
-    }
-  }
-
+  const form = useForm({
+    defaultValues: defaults,
+    validationLogic: revalidateLogic(),
+    validators: { onDynamic: schema },
+    onSubmitInvalid: ({ formApi }) => {
+      if (formApi.getFieldMeta('name')?.errors.length) nameRef.current?.focus()
+      else if (timeRef.current) {
+        const trigger = timeRef.current.form?.elements.namedItem(timeRef.current.id + '-trigger')
+        if (trigger instanceof HTMLButtonElement) trigger.focus()
+      }
+    },
+    onSubmit: ({ value, formApi }) => {
+      const saved = schema.parse(value)
+      setDefaults(saved)
+      formApi.reset(saved)
+      setWasSaved(true)
+    },
+  })
   return (
     <form className="mx-auto grid max-w-lg gap-5 rounded-xl border border-border bg-card p-5 sm:p-7" aria-label={copy.title}
-      noValidate onSubmit={event => {
-        event.preventDefault()
-        if (!draft.name.trim()) {
-          setStatus('name-error')
-          nameRef.current?.focus()
-          return
-        }
-        if (draft.digest && !draft.time) {
-          setStatus('time-error')
-          timeRef.current?.focus()
-          return
-        }
-        const clean = { ...draft, name: draft.name.trim() }
-        setDraft(clean)
-        setSaved(clean)
-        setStatus('saved')
-      }} onReset={event => { event.preventDefault(); setDraft(saved); setStatus('editing') }}>
+      noValidate onSubmit={event => { event.preventDefault(); void form.handleSubmit() }}
+      onChange={() => setWasSaved(false)} onReset={event => { event.preventDefault(); form.reset(); setWasSaved(false) }}>
       <h2 className="text-2xl font-semibold tracking-tight">{copy.title}</h2>
-      <TextField ref={nameRef} name="workspace" label={copy.name} description={copy.nameHint} required
-        value={draft.name} error={status === 'name-error' ? copy.nameError : undefined} onChange={event => edit('name', event.target.value)} />
-      <TextareaField name="notes" label={copy.notes} value={draft.notes} onChange={event => edit('notes', event.target.value)} />
-      <SelectField name="language" label={copy.language} value={draft.language} onChange={event => edit('language', event.target.value)}>
+      <form.Field name="name">{field => <TextField ref={nameRef} name="workspace" label={copy.name} description={copy.nameHint} required
+        value={field.state.value} error={field.state.meta.errors[0]?.message}
+        onBlur={field.handleBlur} onChange={e => field.handleChange(e.currentTarget.value)} />}</form.Field>
+      <form.Field name="notes">{field => <TextareaField name={field.name} label={copy.notes} value={field.state.value}
+        onBlur={field.handleBlur} onChange={e => field.handleChange(e.currentTarget.value)} />}</form.Field>
+      <form.Field name="language">{field => <SelectField name={field.name} label={copy.language} value={field.state.value}
+        onBlur={field.handleBlur} onChange={e => field.handleChange(e.currentTarget.value)}>
         {Object.entries(localeNames).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-      </SelectField>
-      <SegmentedControl name="spacing" label={copy.density} value={draft.spacing}
-        onValueChange={value => edit('spacing', value)} options={[
+      </SelectField>}</form.Field>
+      <form.Field name="spacing">{field => <SegmentedControl name={field.name} label={copy.density} value={field.state.value}
+        onValueChange={field.handleChange} options={[
           { value: 'comfortable', label: copy.comfortable }, { value: 'compact', label: copy.compact },
-        ]} />
-      <SwitchRow name="digest" label={copy.digest} description={copy.digestHint} checked={draft.digest}
-        onChange={event => edit('digest', event.target.checked)} />
-      <TimeField ref={timeRef} error={status === 'time-error' ? copy.timeError : undefined} name="time" label={copy.time} disabled={!draft.digest} value={draft.time} required={draft.digest}
-        onChange={event => edit('time', event.target.value)} />
-      <div role="status" className="text-sm font-medium">{status === 'saved' && copy.saved}</div>
+        ]} />}</form.Field>
+      <form.Field name="digest">{field => <SwitchRow name={field.name} label={copy.digest} description={copy.digestHint}
+        checked={field.state.value} onBlur={field.handleBlur} onChange={e => field.handleChange(e.currentTarget.checked)} />}</form.Field>
+      <form.Subscribe selector={state => state.values.digest}>{digest =>
+        <form.Field name="time">{field => <TimeField ref={timeRef} name={field.name} label={copy.time} disabled={!digest} required={digest}
+          value={field.state.value} error={field.state.meta.errors[0]?.message}
+          onBlur={field.handleBlur} onChange={e => field.handleChange(e.currentTarget.value)} />}</form.Field>
+      }</form.Subscribe>
+      <div role="status" className="text-sm font-medium">{wasSaved && copy.saved}</div>
       <div className="flex flex-wrap justify-end gap-2">
         <Button type="reset" variant="outline" data-testid="settings-changes-reset">{copy.reset}</Button>
         <Button type="submit" data-testid="settings-form-save">{copy.save}</Button>
@@ -89,6 +93,13 @@ export const SaveAndRestore: Story = {
     canvas.getByRole('switch').focus()
     await userEvent.keyboard(' ')
     await expect(time).toBeEnabled()
+    await userEvent.click(canvas.getByTestId('time-time-clear'))
+    await userEvent.click(canvas.getByTestId('settings-form-save'))
+    const timePicker = canvas.getByTestId('time-time-open')
+    await waitFor(() => expect(timePicker).toHaveFocus())
+    await expect(timePicker).toHaveAttribute('aria-invalid', 'true')
+    await userEvent.click(canvas.getByRole('switch'))
+    await waitFor(() => expect(timePicker).not.toHaveAttribute('aria-invalid', 'true'))
     await userEvent.selectOptions(canvas.getByTestId('form-language-select'), 'ja')
     await userEvent.click(canvas.getByTestId('settings-form-save'))
     await expect(canvas.getByRole('status')).not.toBeEmptyDOMElement()

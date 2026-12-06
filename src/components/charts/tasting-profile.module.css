@@ -1,0 +1,88 @@
+.panel {
+  container-type: inline-size;
+  --tasting-row-control-height: 2.25rem;
+  min-inline-size: 0;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-dialog);
+  background: var(--card);
+  color: var(--foreground);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.head, .row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.head { flex-wrap: wrap; margin-bottom: 1rem; }
+.title { margin: 0; font-size: 1.25rem; font-weight: 650; }
+.scale, .note, .empty { color: var(--muted-foreground); font-size: .8125rem; }
+.sectionTitle { margin: 0 0 .65rem; font-size: .9375rem; font-weight: 600; }
+.aroma { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.5rem; }
+.plot { min-width: 0; }
+.plot > div { inline-size: 100%; height: auto; aspect-ratio: 1.15; min-height: 13rem; max-height: 20rem; }
+.empty { margin: 0; text-align: center; }
+.list { margin: 0; padding: 0; list-style: none; }
+.row { min-height: 2.5rem; padding: .35rem 0; border-bottom: 1px solid var(--border); font-size: .875rem; }
+.list > li:last-child { border-bottom: 0; }
+.attribute { min-width: 0; }
+.dot { display: inline-block; width: .6rem; height: .6rem; margin-inline-end: .5rem; border-radius: 50%; }
+.note { display: block; overflow-wrap: anywhere; }
+.value { flex: none; font-variant-numeric: tabular-nums; }
+.input { min-height: 2.25rem; padding: .15rem .5rem; border: 1px solid var(--ds-field-border); border-radius: var(--ds-radius-control); color: var(--foreground); background: var(--card); }
+.palate { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.palate .row { border: 0; }
+.palate .row:has(.track) { display: grid; grid-template-columns: minmax(4.5rem, 1fr) minmax(2rem, 3fr) minmax(3rem, auto); }
+.track { height: .45rem; border-radius: 1rem; background: var(--secondary); overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: inherit; background: var(--accent-foreground); }
+.palate .value { text-align: end; }
+@container (max-width: 39rem) {
+  .aroma { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .plot { width: min(100%, 24rem); margin-inline: auto; }
+  .plot > div { max-height: 15rem; }
+}
+.noteInput { display: block; box-sizing: border-box; width: 100%; min-width: 0; margin-top: .25rem; padding: .35rem .5rem;
+  border: 1px solid var(--ds-field-border); border-radius: var(--ds-radius-control); font: inherit; font-size: .8125rem;
+  background: var(--card); color: var(--foreground); }
+.row > .attribute { flex: 1; }
+.row:has(.noteInput) { align-items: flex-end; gap: .5rem; }
+.row .noteInput, .rowActions .input, .rowActions .remove { box-sizing: border-box; block-size: var(--tasting-row-control-height); }
+.row:has(.noteInput) .rowActions { min-block-size: var(--tasting-row-control-height); }
+.rowActions { display: inline-flex; flex: none; align-items: center; justify-content: end; gap: .375rem; }
+.rowActions .input, .dialCard .input { box-sizing: border-box; inline-size: 6.25rem; flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rowActions .value { min-inline-size: 3.5rem; text-align: end; white-space: nowrap; }
+.remove { display: inline-grid; place-items: center; inline-size: var(--tasting-row-control-height); border: 1px solid var(--border); border-radius: var(--ds-radius-control); background: var(--card); color: var(--muted-foreground); cursor: pointer; }
+.remove:hover, .remove:focus-visible { color: var(--foreground); border-color: var(--ds-field-border); }
+
+.addRow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem; }
+.addRow input { flex: 1 1 8rem; min-width: 0; }
+.addRow small { flex-basis: 100%; }
+.add { margin-inline-start: auto; min-height: 2.25rem; border: 1px solid var(--border); border-radius: var(--ds-radius-control); background: var(--secondary); color: var(--foreground); padding: .25rem .75rem; }
+.add:disabled { opacity: .55; }
+.attribute { overflow-wrap: anywhere; }
+
+.matrix { margin-block: .75rem 1rem; }
+.matrix > button { display: block; margin-block-start: .75rem; }
+.matrix input:disabled { opacity: 1; }
+.detailsTitle { cursor: pointer; border-block-start: 1px solid var(--border); padding-block: .75rem; color: var(--foreground); font-size: .875rem; font-weight: 600; }
+
+.signature { margin-block: 0 1.5rem; }
+.dials, .stages { border: 1px solid var(--border); border-radius: var(--ds-radius-card); background: var(--background); }
+.dials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem .5rem; }
+.dialCard { display: grid; justify-items: center; align-content: start; gap: .6rem; text-align: center; font-size: .875rem; }
+.dialCard + .dialCard { border-inline-start: 1px solid var(--border); }
+.dial { position: relative; width: min(80%, 7.5rem); }
+.dial svg { display: block; width: 100%; fill: none; stroke: var(--border); stroke-width: 9; stroke-linecap: round; }
+.dialFill { stroke: #53846a; }
+.dialCard[data-measure="bitterness"] .dialFill { stroke: #bc8738; }
+.dial b { position: absolute; inset: auto 0 0; line-height: 1; font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+.dial small { font-weight: 400; font-size: .75rem; color: var(--muted-foreground); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 1.1rem; }
+.stages li { position: relative; min-width: 0; padding: 1rem .75rem 0 0; border-top: 1px solid var(--border-strong); }
+.stages li::before { content: ''; position: absolute; width: .55rem; height: .55rem; top: -.3rem; left: 0; border-radius: 50%; background: var(--accent-foreground); }
+.stages strong { font-size: .875rem; }
+.stages p { margin: .35rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted-foreground); font-size: .875rem; }
+.stages textarea { resize: vertical; }
+@container (max-width: 27rem) {
+  .stages { grid-template-columns: 1fr; }
+  .stages li { padding: 0 0 1rem 1rem; border-top: 0; border-inline-start: 1px solid var(--border-strong); }
+  .stages li:last-child { border-color: transparent; padding-bottom: 0; }
+  .stages li::before { left: -.3rem; top: .42rem; }
+}

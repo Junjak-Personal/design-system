@@ -1,0 +1,12 @@
+.shimmer { position: relative; isolation: isolate; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .shimmer:is(:hover, :focus-visible):enabled::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; padding: 2px;
+    background: linear-gradient(110deg, transparent 32%, white 50%, transparent 68%) no-repeat;
+    background-size: 220% 100%;
+    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    mask-composite: exclude;
+    animation: sweep 800ms ease-in-out both;
+  }
+}
+@keyframes sweep { from { background-position: 180% 0; } to { background-position: -80% 0; } }

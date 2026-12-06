@@ -27,13 +27,13 @@ export function CheckboxList<Value extends string>({ name, label, options, value
     <legend className="mb-2 text-sm font-semibold">{label}</legend>
     <div className="divide-y overflow-hidden rounded-md border bg-card">
       {selectAllLabel && options.length > 0 && <label className={rowStyle + ' bg-muted font-medium'}>
-        <input type="checkbox" checked={allSelected} disabled={enabled.length === 0} className="size-4 accent-primary"
+        <input type="checkbox" checked={allSelected} disabled={enabled.length === 0} className="ds-control"
           ref={element => { if (element) element.indeterminate = selectedCount > 0 && !allSelected }}
           data-testid={'checkbox-' + name + '-all'} onChange={event => change(enabled, event.currentTarget.checked)} />{selectAllLabel}
       </label>}
       {options.map((option,index) => <label key={option.value} className={rowStyle}>
         <input type="checkbox" name={name} value={option.value} disabled={option.disabled} checked={selected.has(option.value)}
-          className="size-4 accent-primary" data-testid={'checkbox-' + name + '-select-' + index}
+          className="ds-control" data-testid={'checkbox-' + name + '-select-' + index}
           onChange={event => change([option.value], event.currentTarget.checked)} />{option.label}
       </label>)}
       {!options.length && <p role="status" className="p-3 text-sm text-muted-foreground">{emptyLabel}</p>}

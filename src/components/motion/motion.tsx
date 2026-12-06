@@ -109,3 +109,7 @@ export function ScrollProgress({ label, targetRef, className, ...props }: Scroll
     <span aria-hidden="true" className={styles.fill} style={{ transform: 'scaleX(' + percent / 100 + ')' }} />
   </div>
 }
+
+export function MotionHighlight({ className, ...props }: ComponentProps<'mark'>) {
+  return <mark {...props} className={cn(styles.highlight, className)} />
+}

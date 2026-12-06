@@ -2,10 +2,8 @@ import type { ComponentProps, CSSProperties } from 'react'
 import { cn } from '../../lib/utils'
 import styles from './editorial.module.css'
 
-export type TerminalLine = {
-  kind: 'command' | 'success' | 'info' | 'output'
-  text: string
-}
+import type { TerminalLine } from './terminal-line'
+export type { TerminalLine } from './terminal-line'
 
 export function TerminalSequence({ lines, className, ...props }:
   Omit<ComponentProps<'div'>, 'children'> & { lines: readonly TerminalLine[] }) {

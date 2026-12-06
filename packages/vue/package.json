@@ -1,0 +1,86 @@
+{
+  "name": "@junjak-personal/design-system-vue",
+  "version": "0.7.0-alpha.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Junjak-Personal/design-system.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "styles.d.css.ts",
+    "licenses"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/packages/vue/src/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./maps": {
+      "types": "./dist/types/packages/vue/src/maps.d.ts",
+      "import": "./dist/maps.js"
+    },
+    "./charts": {
+      "types": "./dist/types/packages/vue/src/charts.d.ts",
+      "import": "./dist/charts.js"
+    },
+    "./nivoca": {
+      "types": "./dist/types/packages/vue/src/nivoca.d.ts",
+      "import": "./dist/nivoca.js"
+    },
+    "./styles.css": {
+      "types": "./styles.d.css.ts",
+      "default": "./dist/styles.css"
+    },
+    "./mapbox": {
+      "types": "./dist/types/packages/vue/src/mapbox.d.ts",
+      "import": "./dist/mapbox.js"
+    }
+  },
+  "scripts": {
+    "build": "vp build && vue-tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.41",
+    "leaflet": "^1.9.4",
+    "echarts": "^6.1.0",
+    "mapbox-gl": "^3.36.1"
+  },
+  "dependencies": {
+    "reka-ui": "2.12.0",
+    "@iconify/vue": "5.0.6",
+    "@internationalized/date": "3.12.4",
+    "@iconify-icons/material-symbols": "2.0.12",
+    "class-variance-authority": "0.7.1",
+    "@visactor/vtable": "1.26.9",
+    "@types/geojson": "7946.0.16"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.1",
+    "typescript": "6.0.3",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vue": "3.5.47",
+    "vue-tsc": "3.3.14",
+    "leaflet": "1.9.4",
+    "@types/leaflet": "1.9.23",
+    "echarts": "6.1.0",
+    "mapbox-gl": "3.36.1",
+    "@tailwindcss/vite": "4.3.5"
+  },
+  "peerDependenciesMeta": {
+    "leaflet": {
+      "optional": true
+    },
+    "echarts": {
+      "optional": true
+    },
+    "mapbox-gl": {
+      "optional": true
+    }
+  }
+}

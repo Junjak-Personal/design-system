@@ -8,11 +8,10 @@ import { Tooltip } from '../../components/ui/tooltip'
 import type { Locale } from '../../locale'
 import { copy } from './copy'
 
-export type WordCardProps = {
+import type { QuizChoice } from './quiz-types'
+
+export type WordCardProps = QuizChoice & {
   locale: Locale
-  term: string
-  reading: string
-  meaning: string
   showReading?: boolean
   showMeaning?: boolean
 }

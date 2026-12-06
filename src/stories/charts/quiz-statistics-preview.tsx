@@ -1,15 +1,11 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { init, use, type ComposeOption } from 'echarts/core'
-import { BarChart, LineChart, PieChart, type BarSeriesOption, type LineSeriesOption, type PieSeriesOption } from 'echarts/charts'
-import { GridComponent, LegendComponent, TooltipComponent, type GridComponentOption, type LegendComponentOption, type TooltipComponentOption } from 'echarts/components'
-import { SVGRenderer } from 'echarts/renderers'
+import { useId, useMemo, useState } from 'react'
+import type { EChartsOption } from 'echarts'
+import { EChart } from '../../charts'
 import { Card, CardHeader, CardContent } from '../../components/ui/card'
 import { Button } from '../../components/ui/button'
 import { useLocale } from '../../locale'
 import { activity, distribution, copy } from './quiz-statistics'
 
-use([BarChart, LineChart, PieChart, GridComponent, LegendComponent, TooltipComponent, SVGRenderer])
-type Option = ComposeOption<BarSeriesOption | LineSeriesOption | PieSeriesOption | GridComponentOption | LegendComponentOption | TooltipComponentOption>
 type ChartKind = 'activity' | 'accuracy' | 'distribution'
 const studied = [
   { key: 'learning', value: distribution.learning + distribution.relearning },
@@ -20,56 +16,29 @@ function ChartCard({ kind, days }: { kind: ChartKind; days: number }) {
   const locale = useLocale()
   const text = copy[locale]
   const heading = useId()
-  const chartHost = useRef<HTMLDivElement>(null)
   const rows = useMemo(() => activity.slice(-days).map(([fresh, reviews, accuracy], i) => ({
     date: '11/' + (activity.length - days + i + 1), fresh, reviews, accuracy,
   })), [days])
-  useEffect(() => {
-    const node = chartHost.current
-    if (!node) return
-    const chart = init(node, undefined, { renderer: 'svg' })
-    function render(host: HTMLDivElement) {
-      const css = getComputedStyle(host)
-      const axis = { axisLabel: { color: css.color, hideOverlap: true }, axisLine: { lineStyle: { color: css.borderTopColor } }, axisTick: { show: false } }
-      const option: Option = {
-        animation: false,
-        textStyle: { color: css.color, fontFamily: css.fontFamily },
-        legend: { bottom: 0, textStyle: { color: css.color }, selectedMode: false },
-        tooltip: { trigger: kind === 'distribution' ? 'item' : 'axis', confine: true, renderMode: 'richText', backgroundColor: css.backgroundColor, borderColor: css.borderTopColor, textStyle: { color: css.color } },
-      }
-      if (kind === 'distribution') {
-        option.color = ['#007bad', '#339a83']
-        option.series = [{ type: 'pie', radius: ['45%', '70%'], center: ['50%', '44%'], label: { show: false },
-          data: studied.map(item => ({ name: text[item.key], value: item.value })) }]
-      } else {
-        option.grid = { top: 16, right: 14, bottom: kind === 'activity' ? 54 : 32, left: 48 }
-        option.xAxis = { ...axis, type: 'category', data: rows.map(row => row.date), boundaryGap: kind === 'activity' }
-        option.yAxis = { ...axis, type: 'value', max: kind === 'accuracy' ? 100 : undefined,
-          axisLabel: { ...axis.axisLabel, formatter: kind === 'accuracy' ? '{value}%' : '{value}' },
-          splitLine: { lineStyle: { color: css.borderTopColor, type: 'dashed' } } }
-        if (kind === 'activity') {
-          option.color = ['#2c94b0', '#386695']
-          option.series = [
-            { type: 'bar', stack: 'cards', name: text.new, barMaxWidth: 14, data: rows.map(row => row.fresh) },
-            { type: 'bar', stack: 'cards', name: text.review, barMaxWidth: 14, itemStyle: { borderRadius: [2, 2, 0, 0] }, data: rows.map(row => row.reviews) },
-          ]
-        } else {
-          option.color = [css.colorScheme === 'dark' ? '#8ba4bd' : '#3d5a80']
-          option.legend = { show: false }
-          option.series = [{ type: 'line', name: text.accuracy, showSymbol: days === 7, symbolSize: 6, data: rows.map(row => row.accuracy), tooltip: { valueFormatter: value => value + '%' } }]
-        }
-      }
-      chart.setOption(option, { notMerge: true })
+  const option = useMemo<EChartsOption>(() => {
+    if (kind === 'distribution') return {
+      legend: { bottom: 0, selectedMode: false },
+      tooltip: { trigger: 'item' },
+      series: [{ type: 'pie', radius: ['45%', '70%'], center: ['50%', '44%'], label: { show: false },
+        data: studied.map(item => ({ name: text[item.key], value: item.value })) }],
     }
-    render(node)
-    const theme = new MutationObserver(() => render(node))
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-    const themeScope = node.closest('.ds-theme')
-    if (themeScope) theme.observe(themeScope, { attributes: true, attributeFilter: ['data-appearance', 'style'] })
-    const size = new ResizeObserver(() => chart.resize())
-    size.observe(node)
-    return () => { size.disconnect(); theme.disconnect(); chart.dispose() }
-  }, [days, kind, rows, text])
+    const isVolume = kind === 'activity'
+    return {
+      legend: { show: isVolume, bottom: 0, selectedMode: false },
+      tooltip: { trigger: 'axis' },
+      grid: { top: 16, right: 14, bottom: isVolume ? 54 : 32, left: 48 },
+      xAxis: { type: 'category', boundaryGap: isVolume, data: rows.map(row => row.date), axisLabel: { hideOverlap: true } },
+      yAxis: { type: 'value', max: isVolume ? undefined : 100, axisLabel: { formatter: isVolume ? '{value}' : '{value}%' } },
+      series: isVolume ? [
+        { type: 'bar', stack: 'cards', name: text.new, barMaxWidth: 14, data: rows.map(row => row.fresh) },
+        { type: 'bar', stack: 'cards', name: text.review, barMaxWidth: 14, itemStyle: { borderRadius: [2, 2, 0, 0] }, data: rows.map(row => row.reviews) },
+      ] : [{ type: 'line', name: text.accuracy, showSymbol: days === 7, symbolSize: 6, data: rows.map(row => row.accuracy), tooltip: { valueFormatter: value => value + '%' } }],
+    }
+  }, [kind, rows, text, days])
 
   const headers = kind === 'distribution' ? [text.distribution, text.count] : [text.date, ...(kind === 'activity' ? [text.new, text.review] : [text.accuracy])]
   const records = kind === 'distribution' ? studied.map(item => [text[item.key], item.value])
@@ -78,7 +47,7 @@ function ChartCard({ kind, days }: { kind: ChartKind; days: number }) {
     <CardHeader><h2 id={heading} className="font-semibold">{text[kind]}</h2></CardHeader>
     <CardContent className="grid gap-3">
       <figure aria-labelledby={heading} className="relative">
-        <div ref={chartHost} data-testid={'chart-' + kind + '-plot'} aria-hidden="true" className="h-56 w-full border-border bg-card text-muted-foreground" />
+        <EChart label={text[kind]} option={option} data-testid={'chart-' + kind + '-plot'} className="h-56" />
         {kind === 'distribution' && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[44%] grid -translate-y-1/2 justify-items-center">
           <strong className="text-2xl tabular-nums">{studied[0].value + studied[1].value}</strong><span className="text-xs text-muted-foreground">{text.total}</span>
         </div>}

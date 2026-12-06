@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '@iconify/react'
 import calendar from '@iconify-icons/material-symbols/calendar-month-outline'
+import clock from '@iconify-icons/material-symbols/schedule'
 import closeIcon from '@iconify-icons/material-symbols/close'
 import { cn } from '../../lib/utils'
 import { useLocale } from '../../locale'
@@ -9,12 +10,13 @@ import styles from './picker-calendar.module.css'
 export { CalendarPanel } from './calendar-panel'
 
 const labels = {
-  ko: { open: '달력 열기', clear: '선택 지우기' },
-  en: { open: 'Open calendar', clear: 'Clear selection' },
-  ja: { open: 'カレンダーを開く', clear: '選択を消去' },
+  ko: { time: '시간 선택', open: '달력 열기', clear: '선택 지우기' },
+  en: { time: 'Choose time', open: 'Open calendar', clear: 'Clear selection' },
+  ja: { time: '時刻を選択', open: 'カレンダーを開く', clear: '選択を消去' },
 }
 
 interface PickerPopoverProps {
+  kind?: 'date' | 'time'
   name: string
   label: string
   displayValue: string
@@ -34,7 +36,7 @@ interface PickerPopoverProps {
   children: (close: () => void) => ReactNode
 }
 
-export function PickerPopover({ name, label, displayValue, placeholder, disabled, readOnly, required,
+export function PickerPopover({ kind = 'date', name, label, displayValue, placeholder, disabled, readOnly, required,
   description, error, fieldId, className, describedBy, invalid, onClear, onOpenChange, formInputs, children }: PickerPopoverProps) {
   const id = useId()
   const field = fieldId ?? id + '-trigger'
@@ -86,15 +88,15 @@ export function PickerPopover({ name, label, displayValue, placeholder, disabled
     </label>
     <div className={styles.field}>
       <button type="button" id={field} ref={trigger} popoverTarget={id} aria-haspopup="dialog"
-        aria-label={[copy.open, label, displayValue].filter(Boolean).join(' · ')} aria-expanded={open}
+        aria-label={[kind === 'time' ? copy.time : copy.open, label, displayValue].filter(Boolean).join(' · ')} aria-expanded={open}
         aria-describedby={descriptions || undefined} aria-invalid={error ? true : invalid}
         disabled={unavailable} className={cn(styles.trigger, className)} data-populated={!!displayValue}
-        data-clearable={!!onClear && !!displayValue && !unavailable} data-testid={'date-' + name + '-open'}>
-        <Icon icon={calendar} aria-hidden="true" /><span>{displayValue || placeholder}</span>
+        data-clearable={!!onClear && !!displayValue && !unavailable} data-testid={kind + '-' + name + '-open'}>
+        <Icon icon={kind === 'time' ? clock : calendar} aria-hidden="true" /><span>{displayValue || placeholder}</span>
       </button>
       {formInputs}
       {onClear && displayValue && !unavailable && <button type="button" className={styles.clear}
-        aria-label={copy.clear + ' · ' + label} title={copy.clear} data-testid={'date-' + name + '-clear'}
+        aria-label={copy.clear + ' · ' + label} title={copy.clear} data-testid={kind + '-' + name + '-clear'}
         onClick={() => { onClear(); close() }}><Icon icon={closeIcon} aria-hidden="true" /></button>}
     </div>
     {description && <p id={field + '-help'} className="text-sm text-muted-foreground">{description}</p>}

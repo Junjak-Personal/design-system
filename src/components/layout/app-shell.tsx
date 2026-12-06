@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 import { Button } from '../ui/button'
+import { SkipLink } from './skip-link'
 import styles from './layout.module.css'
 
 export interface ShellDestination<Id extends string = string> {
@@ -18,11 +19,14 @@ interface AppShellProps<Id extends string> {
   header: ReactNode
   children: ReactNode
   className?: string
+  skipLabel?: string
 }
 
-export function AppShell<Id extends string>({ brand, navigationLabel, items, active, onNavigate, header, children, className }: AppShellProps<Id>) {
+export function AppShell<Id extends string>({ brand, navigationLabel, items, active, onNavigate, header, children, className, skipLabel }: AppShellProps<Id>) {
+  const mainId = useId()
   return (
     <div className={cn(styles.shell, className)}>
+      <SkipLink targetId={mainId} label={skipLabel} />
       <div className={styles.frame}>
         <nav aria-label={navigationLabel} className={styles.nav}>
           <div className={styles.brand}>{brand}</div>
@@ -38,7 +42,7 @@ export function AppShell<Id extends string>({ brand, navigationLabel, items, act
             ))}
           </div>
         </nav>
-        <main className={styles.main}>
+        <main id={mainId} tabIndex={-1} className={styles.main}>
           {header}
           {children}
         </main>
@@ -65,11 +69,17 @@ export function AppHeader({ title, description, leading, actions }: {
   )
 }
 
-export function ActionBar({ primary, secondary }: { primary: ReactNode; secondary?: ReactNode }) {
+export function ActionBar({ primary, secondary, position = 'inline' }: {
+  primary: ReactNode
+  secondary?: ReactNode
+  position?: 'inline' | 'sticky'
+}) {
   return (
-    <footer className="flex flex-wrap justify-end gap-2 border-t border-border px-5 py-4">
-      {secondary}
-      {primary}
+    <footer className={cn('border-t border-border', position === 'sticky' && styles.stickyActions)}>
+      <div className={cn('flex flex-wrap justify-end gap-2 px-5 py-4', position === 'sticky' && styles.actionGroup)}>
+        {secondary}
+        {primary}
+      </div>
     </footer>
   )
 }

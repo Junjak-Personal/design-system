@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from '@iconify/react'
 import arrowBack from '@iconify-icons/material-symbols/arrow-back'
 import { SwitchRow, TimeField } from '../../../components/forms'
+import { ActionBar } from '../../../components/layout/app-shell'
 import { AdaptiveDialog } from '../../../components/layout/adaptive-dialog'
 import { SettingsPickerRow, SettingsSection, SettingsValueRow } from '../../../components/settings'
 import { Button } from '../../../components/ui/button'
@@ -9,13 +10,8 @@ import { Tooltip } from '../../../components/ui/tooltip'
 import type { Locale } from '../../../locale'
 import { settingsCopy } from './copy'
 
-export const initialQuizSettings = {
-  start: '09:00', daily: 20, reserve: 0, example: 30, level: 0, notify: false, follow: 0,
-}
-type QuizPreferences = typeof initialQuizSettings
-
-const dayOptions = [10, 15, 20, 30, 50, 100].map(value => ({ value, label: String(value) }))
-const exampleOptions = Array.from({ length: 21 }, (_, step) => ({ value: step * 5, label: step * 5 + '%' }))
+import { dayOptions, exampleOptions, type QuizPreferences } from './preferences'
+export { initialQuizSettings } from './preferences'
 
 export function QuizSettingsDetail({ locale, saved, onSave, onBack }: {
   locale: Locale
@@ -44,9 +40,9 @@ export function QuizSettingsDetail({ locale, saved, onSave, onBack }: {
   return <>
     <header className="flex items-center gap-3 border-b border-border pb-4">
       <Tooltip content={text.back}>
-        <Button size="icon" variant="ghost" aria-label={text.back} data-testid="settings-quiz-back"
+        <Button size="icon-touch" variant="ghost" aria-label={text.back} data-testid="settings-quiz-back"
           onClick={() => dirty ? setConfirmExit(true) : onBack()}>
-          <Icon icon={arrowBack} aria-hidden="true" />
+          <Icon icon={arrowBack} className="rtl:rotate-180" aria-hidden="true" />
         </Button>
       </Tooltip>
       <h1 ref={title} tabIndex={-1} className="text-2xl font-bold tracking-tight">{text.quiz}</h1>
@@ -79,17 +75,15 @@ export function QuizSettingsDetail({ locale, saved, onSave, onBack }: {
         <SettingsPickerRow name="follow" description={text.followHelp} label={text.follow} value={draft.follow} options={followOptions}
           onValueChange={follow => edit({ follow })} closeLabel={text.close} />
       </SettingsSection>
-      <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-4">
-        <span role="status" className="text-sm text-muted-foreground">{savedNotice && text.saved}</span>
-        <Button type="submit" disabled={!dirty || !draft.start} data-testid="settings-quiz-save">{text.save}</Button>
-      </div>
+      <ActionBar position="sticky"
+        secondary={<span role="status" className="self-center text-sm text-muted-foreground empty:sr-only">{savedNotice && text.saved}</span>}
+        primary={<Button type="submit" disabled={!dirty || !draft.start} data-testid="settings-quiz-save">{text.save}</Button>} />
     </form>
-    <AdaptiveDialog open={confirmExit} onOpenChange={setConfirmExit} variant="dialog" title={text.unsaved} closeLabel={text.close}>
-      <p className="mb-5 text-sm text-muted-foreground">{text.confirm}</p>
-      <div className="flex flex-wrap justify-end gap-2">
+    <AdaptiveDialog open={confirmExit} onOpenChange={setConfirmExit} variant="dialog" title={text.unsaved} closeLabel={text.close} footer={<>
         <Button variant="destructive" data-testid="settings-changes-discard" onClick={onBack}>{text.discard}</Button>
         <Button data-testid="settings-changes-keep" onClick={() => setConfirmExit(false)}>{text.stay}</Button>
-      </div>
+      </>}>
+      <p className="text-sm text-muted-foreground">{text.confirm}</p>
     </AdaptiveDialog>
   </>
 }

@@ -1,4 +1,6 @@
 export { AppShell, AppHeader, ActionBar, type ShellDestination } from './app-shell'
 export { AdaptiveDialog } from './adaptive-dialog'
+export { SkipLink } from './skip-link'
 export { FeedbackState } from './feedback-state'
 export { Header, Footer, PageLayout, type HeaderProps, type FooterProps, type PageLink } from './page-layout'
+export { AlertDialog } from './alert-dialog'

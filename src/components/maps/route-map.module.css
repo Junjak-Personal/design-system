@@ -1,0 +1,49 @@
+.frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(16rem, 45vh, 26rem);
+  background: var(--secondary);
+}
+.canvas { position: absolute; inset: 0; z-index: 0; }
+.route { stroke: var(--primary); }
+.marker { background: transparent; border: 0; }
+.pin, .number {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: var(--ds-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.pin {
+  width: 2rem;
+  height: 2rem;
+  pointer-events: auto;
+  padding: 0;
+  border: 2px solid var(--card);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 1px 5px #0005;
+  font-size: .875rem;
+}
+.pin[aria-pressed=true], .pin:focus-visible { outline: 3px solid var(--foreground); outline-offset: 2px; }
+.marker:has(.pin[aria-pressed=true]), .marker:focus-within { z-index: 10000 !important; }
+.tools { position: absolute; top: .75rem; inset-inline-end: .75rem; display: flex; gap: .25rem; }
+.tools button { background: var(--card); }
+.credit {
+  position: absolute; inset-inline-end: 0; bottom: 0; max-width: 100%;
+  background: var(--card); color: var(--foreground); padding: .125rem .375rem; font-size: .7rem;
+}
+.credit a { text-decoration: underline; text-underline-offset: 2px; }
+.loading, .fallback { display: flex; align-items: center; gap: .5rem; background: var(--card); font-size: .875rem; }
+.loading { position: absolute; bottom: .75rem; inset-inline-start: .75rem; padding: .375rem .625rem; border-radius: var(--ds-radius-control); }
+.fallback { position: absolute; inset: 0; flex-direction: column; justify-content: center; }
+.stop {
+  display: flex; width: 100%; align-items: center; flex-wrap: wrap; gap: .65rem;
+  padding: .75rem 1rem; text-align: start; background: var(--card); color: var(--foreground); font-size: .875rem;
+}
+.stop:is(:hover, [aria-pressed=true]) { background: var(--secondary); }
+.stop:focus-visible { outline-offset: -3px; }
+.number { flex: none; width: 1.75rem; height: 1.75rem; border: 1px solid var(--border-strong); font-size: .8rem; }
+.stop[aria-pressed=true] .number { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }

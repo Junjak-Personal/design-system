@@ -1,0 +1,17 @@
+{
+  "name": "@junjak-personal/design-system-styles",
+  "version": "0.7.0-alpha.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Junjak-Personal/design-system.git",
+    "directory": "packages/styles"
+  },
+  "publishConfig": { "registry": "https://npm.pkg.github.com", "access": "restricted" },
+  "files": ["dist", "choice.css", "sheet.css", "css.d.ts"],
+  "scripts": { "build": "node build.mjs" },
+  "exports": {
+    "./tokens.css": { "types": "./css.d.ts", "default": "./dist/tokens.css" },
+    "./choice.css": { "types": "./css.d.ts", "default": "./choice.css" },
+    "./sheet.css": { "types": "./css.d.ts", "default": "./sheet.css" }
+  }
+}

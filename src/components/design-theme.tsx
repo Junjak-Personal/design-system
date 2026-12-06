@@ -2,12 +2,8 @@ import type { ComponentProps, CSSProperties } from 'react'
 import { LocaleContext, useLocale, type Locale } from '../locale'
 import { cn } from '../lib/utils'
 
-export type DesignBrand = {
-  primary: string
-  onPrimary: string
-  secondary?: { background: string; foreground: string }
-  accent: { light: string; dark: string }
-}
+import type { DesignBrand } from '../lib/design-brand'
+export type { DesignBrand } from '../lib/design-brand'
 
 type ThemeVariables = CSSProperties & {
   '--ds-brand-primary'?: string

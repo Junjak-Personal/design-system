@@ -1,0 +1,20 @@
+.indicator {
+  --indicator-color: var(--muted-foreground);
+}
+.indicator[data-tone="info"] { --indicator-color: var(--info); }
+.indicator[data-tone="success"] { --indicator-color: var(--success); }
+.indicator[data-tone="warning"] { --indicator-color: var(--warning); }
+.indicator[data-tone="danger"] { --indicator-color: var(--danger); }
+
+.tinted {
+  color: var(--indicator-color);
+  background: var(--card);
+  border-color: color-mix(in srgb, var(--indicator-color) 52%, var(--card));
+}
+.dot {
+  background: var(--indicator-color);
+}
+.indicator[data-tone="danger"] > .dot {
+  outline: 1px solid var(--indicator-color);
+  outline-offset: 2px;
+}

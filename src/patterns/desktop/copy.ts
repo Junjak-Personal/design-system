@@ -1,4 +1,4 @@
-import type { Locale } from '../../locale'
+import type { Locale } from '../../lib/locale'
 
 const ko = {
   title: '게임 화면 읽기',

@@ -1,0 +1,87 @@
+/* Native controls share the same skin inside a themed surface and as standalone J-DS inputs. */
+@layer components {
+  :where(input, select, textarea):where(.ds-control, .ds-theme *, [data-ds-controls] *):not(:where(.sr-only, [data-ds-custom], [type=hidden], [type=image])) {
+    accent-color: var(--primary);
+
+    &:where(textarea, select, input:not([type]), [type=text], [type=number], [type=email], [type=tel], [type=url], [type=search], [type=password], [type=date], [type=time], [type=datetime-local], [type=month], [type=week], [type=file]) {
+      min-inline-size: 0; max-inline-size: 100%; border: 1px solid var(--ds-field-border);
+      border-radius: var(--ds-radius-control); background-color: var(--card); color: var(--foreground);
+      padding: .55rem .75rem; font-family: inherit; font-size: 1rem; line-height: 1.4;
+    }
+    &:where([type=date], [type=time], [type=datetime-local], [type=week], [type=month]) { font-variant-numeric: tabular-nums; }
+    &::placeholder { color: var(--muted-foreground); }
+    &:focus-visible { outline: 2px solid var(--accent-foreground); outline-offset: 2px; }
+    &:disabled { cursor: not-allowed; opacity: .55; }
+    &[readonly]:not(:disabled) { background-color: var(--secondary); }
+    &:where([aria-invalid=true], :user-invalid) { border-color: var(--destructive); }
+
+    &:where([type=submit], [type=reset], [type=button]) {
+      cursor: pointer; border-radius: var(--ds-radius-control); border: 1px solid var(--ds-field-border);
+      padding: .55rem 1rem; font-weight: 550; background-color: var(--card); color: var(--foreground);
+    }
+    &[type=submit] { background-color: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    &:where([type=checkbox], [type=radio]) {
+      appearance: none; display: inline-grid; place-content: center; flex: none; vertical-align: middle;
+      width: 1.125rem; height: 1.125rem; margin: 0; padding: 0; border: 1.5px solid var(--ds-field-border);
+      background: var(--card); border-radius: .3rem; cursor: pointer; color: var(--primary-foreground);
+      &:is(:checked, [type=checkbox]:indeterminate) { background: var(--primary); border-color: var(--primary); }
+      &:checked::after { content: ''; width: .34rem; height: .6rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+      &[type=checkbox]:indeterminate::after { content: ''; width: .58rem; height: 2px; border: 0; background: currentColor; transform: none; }
+    }
+    &[type=radio] {
+      border-radius: 50%;
+      &:checked::after { width: .45rem; height: .45rem; border: 0; border-radius: 50%; background: currentColor; transform: none; }
+    }
+
+    &:where(select:not([multiple], [size])) {
+      appearance: none; cursor: pointer; padding-inline-end: 2.2rem;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%), linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+      background-repeat: no-repeat; background-size: 5px 5px;
+      background-position: right 1rem center, right calc(1rem - 5px) center;
+      &:dir(rtl) { background-position: left calc(1rem - 5px) center, left 1rem center; }
+    }
+    &[type=color] {
+      appearance: none; width: 2.75rem; height: 2.75rem; cursor: pointer; border: 1px solid var(--ds-field-border);
+      border-radius: var(--ds-radius-control); background: var(--card); padding: .25rem;
+      &::-webkit-color-swatch-wrapper { padding: 0; }
+      &::-webkit-color-swatch { border: 1px solid var(--border); border-radius: calc(var(--ds-radius-control) * .6); }
+      &::-moz-color-swatch { border: 1px solid var(--border); border-radius: calc(var(--ds-radius-control) * .6); }
+    }
+    &[type=file] { padding: .25rem; }
+    &::file-selector-button { color: var(--foreground); background: var(--secondary); font: inherit; font-weight: 550;
+      border: 1px solid var(--ds-field-border); border-radius: calc(var(--ds-radius-control) * .7); padding: .4rem .75rem; margin-inline-end: .65rem; cursor: pointer; }
+
+    &[type=range] {
+      appearance: none; cursor: pointer; height: 2.5rem; min-width: 0; border: 0; background: transparent; padding: 0;
+      --track-color: color-mix(in srgb, var(--foreground) 23%, var(--card));
+      --track-angle: 90deg;
+      &:dir(rtl) { --track-angle: 270deg; }
+      &::-webkit-slider-runnable-track { height: .375rem; border-radius: 1rem; background: linear-gradient(var(--track-angle), var(--primary) var(--ds-range-fill, 0%), var(--track-color) var(--ds-range-fill, 0%)); }
+      &::-moz-range-track { height: .375rem; border-radius: 1rem; background: var(--track-color); }
+      &::-moz-range-progress { height: .375rem; border-radius: 1rem; background: var(--primary); }
+      &::-webkit-slider-thumb { appearance: none; margin-top: -.375rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--card); border: 3px solid var(--accent-foreground); box-shadow: 0 1px 3px #0003; }
+      &::-moz-range-thumb { box-sizing: border-box; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--card); border: 3px solid var(--accent-foreground); box-shadow: 0 1px 3px #0003; }
+    }
+  }
+
+  @supports (appearance: base-select) {
+    :where(.ds-theme select, [data-ds-controls] select, select.ds-control):not([multiple], [size]),
+    :where(.ds-theme select, [data-ds-controls] select, select.ds-control):not([multiple], [size])::picker(select) { appearance: base-select; }
+    :where(.ds-theme select, [data-ds-controls] select, select.ds-control):not([multiple], [size]) {
+      background-image: none; align-items: center; gap: .6rem; padding-inline-end: .75rem;
+      &::picker-icon { content: ''; width: .48rem; height: .48rem; margin-inline: auto .2rem; border: solid var(--muted-foreground); border-width: 0 1.75px 1.75px 0; transform: translateY(-.12rem) rotate(45deg); }
+      &:open::picker-icon { transform: translateY(.12rem) rotate(225deg); }
+      &::picker(select) { margin-block: .25rem; padding: .3rem; max-block-size: min(18rem, 60dvh);
+        border: 1px solid var(--ds-field-border); border-radius: var(--ds-radius-card); background: var(--card); color: var(--foreground); box-shadow: 0 6px 22px #0002; }
+      & option { padding: .5rem .65rem; border-radius: calc(var(--ds-radius-control) * .7); }
+      & option:checked { background: var(--secondary); color: var(--accent-foreground); font-weight: 600; }
+      & option:enabled:is(:hover, :focus-visible) { background: var(--secondary); }
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.ds-theme input, [data-ds-controls] input, input.ds-control):is([type=checkbox], [type=radio], [type=range]) {
+      appearance: auto;
+      &::after { content: none; }
+    }
+  }
+}

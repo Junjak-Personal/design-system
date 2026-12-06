@@ -3,6 +3,7 @@ import { Icon } from '@iconify/react'
 import menu from '@iconify-icons/material-symbols/menu-rounded'
 import { cn } from '../../lib/utils'
 import { Button } from '../ui/button'
+import { SkipLink } from './skip-link'
 import styles from './page-layout.module.css'
 
 export type PageLink = Pick<ComponentProps<'a'>, 'target'> & { href: string; label: string }
@@ -97,9 +98,11 @@ export function FooterFrame({ brand, navLabel, legal, utility, utilityLinks = []
   </footer>
 }
 
-export function PageLayout({ header, footer, children, className, ...props }:
-  ComponentProps<'div'> & { header: ReactNode; footer: ReactNode }) {
+export function PageLayout({ header, footer, children, className, skipLabel, ...props }:
+  ComponentProps<'div'> & { header: ReactNode; footer: ReactNode; skipLabel?: string }) {
+  const mainId = useId()
   return <div {...props} className={cn(styles.page, className)}>
-    {header}<main className={styles.content}>{children}</main>{footer}
+    <SkipLink targetId={mainId} label={skipLabel} />
+    {header}<main id={mainId} tabIndex={-1} className={styles.content}>{children}</main>{footer}
   </div>
 }

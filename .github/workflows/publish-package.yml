@@ -1,0 +1,55 @@
+name: Publish GitHub Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish from main
+        type: choice
+        required: true
+        options:
+          - react
+          - styles
+          - vue
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: publish-${{ inputs.package }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@junjak-personal'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm typecheck && pnpm build && pnpm test && pnpm test:vue && node scripts/check-framework-exports.mjs
+      - name: Publish selected package
+        env:
+          PACKAGE: ${{ inputs.package }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          case "$PACKAGE" in
+            react) directory=. ;;
+            styles|vue) directory="packages/$PACKAGE" ;;
+            *) exit 1 ;;
+          esac
+          cd "$directory"
+          version=$(node -p 'require("./package.json").version')
+          tag=latest
+          if [[ "$version" == *-* ]]; then
+            tag=${version#*-}
+            tag=${tag%%.*}
+          fi
+          npm publish --ignore-scripts --registry=https://npm.pkg.github.com --access=restricted --tag "$tag"

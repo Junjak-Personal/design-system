@@ -1,13 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Icon } from '@iconify/react'
-import add from '@iconify-icons/material-symbols/add'
-import book from '@iconify-icons/material-symbols/menu-book-outline'
-import search from '@iconify-icons/material-symbols/search'
-import check from '@iconify-icons/material-symbols/check'
-import close from '@iconify-icons/material-symbols/close'
+import { IconGuide } from './icon-guide'
 import { useLocale } from '../locale'
 
-const tokens = ['background', 'card', 'secondary', 'border', 'foreground', 'muted-foreground', 'primary', 'accent-foreground', 'success', 'destructive']
+const tokens = ['background', 'card', 'secondary', 'border', 'foreground', 'muted-foreground', 'primary', 'accent-foreground', 'destructive']
+const statusColors = ['success', 'warning', 'danger', 'info'] as const
 const motionTokens = [
   ['micro', '200ms'], ['scale', '250ms'], ['fade', '300ms'], ['rise', '350ms'],
   ['reveal', '700ms'], ['reveal-distance', '28px'], ['stagger', '80ms'],
@@ -35,9 +31,17 @@ function FoundationContent({ section }: { section: 'colors' | 'type' | 'space' |
         </div>)}
       </dl>
     </div>}
-    {section === 'colors' && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{tokens.map(token =>
+    {section === 'colors' && <div className="grid gap-6">
+      <div className="grid gap-3 sm:grid-cols-2">{statusColors.map(tone =>
+        <div key={tone} className="overflow-hidden rounded-lg border bg-card">
+          <div className="p-3 text-sm font-semibold" style={{ background: 'var(--' + tone + '-fill)', color: 'var(--' + tone + '-foreground)' }}>{tone}</div>
+          <div className="grid gap-1 p-3 font-mono text-xs" style={{ color: 'var(--' + tone + ')' }}>
+            <code>--{tone}</code><code>--{tone}-fill</code><code>--{tone}-foreground</code>
+          </div>
+        </div>)}</div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{tokens.map(token =>
       <div key={token} className="overflow-hidden rounded-lg border bg-card"><div className="h-18 border-b" style={{ backgroundColor: 'var(--' + token + ')' }} /><code className="block p-3 text-xs">{'--' + token}</code></div>
-    )}</div>}
+    )}</div></div>}
     {section === 'type' && <><p className="mb-6 font-mono text-sm text-muted-foreground">Pretendard JP Variable · 100–900</p>
       {([['Display', 48, 700], ['Headline', 28, 700], ['Title', 20, 600], ['Body', 15, 400], ['Label', 12, 500]] as const).map(([label, size, weight]) =>
         <div key={label} className="grid gap-2 border-t py-4"><code className="text-xs text-muted-foreground">{label} · {size}px / {weight}</code>
@@ -47,9 +51,7 @@ function FoundationContent({ section }: { section: 'colors' | 'type' | 'space' |
       <code className="w-12 text-xs">{size}px</code><div className="h-4 bg-primary" style={{ width: size }} /></div>)}
       <h2 className="mt-8 mb-3 font-semibold">{copy.radius}</h2><div className="flex flex-wrap gap-4">{(['badge','control','card','dialog'] as const).map(role =>
       <div key={role} className="grid size-20 place-items-center border border-input bg-secondary text-xs" style={{ borderRadius: 'var(--ds-radius-' + role + ')' }}>{role}</div>)}</div></>}
-    {section === 'icons' && <div className="flex flex-wrap gap-3">{Object.entries({ add, search, book, check, close }).map(([label,icon]) =>
-      <figure key={label} className="grid min-w-24 justify-items-center gap-4 rounded-md border p-4">
-        <Icon icon={icon} className="size-6 text-accent-foreground" /><figcaption className="font-mono text-xs">{label}</figcaption></figure>)}</div>}
+    {section === 'icons' && <IconGuide />}
   </article>
 }
 const meta = { title: 'Foundation/Tokens', component: FoundationContent, parameters: { controls: { disable: true } } } satisfies Meta<typeof FoundationContent>

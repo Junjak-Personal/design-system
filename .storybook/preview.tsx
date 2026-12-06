@@ -29,6 +29,7 @@ function CatalogSettings({ locale, theme, children }: { locale: Locale; theme: s
   const dark = useCatalogDarkMode(theme)
   useLayoutEffect(() => {
     const root = document.documentElement
+    document.getElementById('storybook-root')?.setAttribute('data-ds-controls', '')
     root.lang = locale
     root.classList.toggle('dark', dark)
     root.classList.toggle('light', !dark)

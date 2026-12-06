@@ -30,6 +30,10 @@
   overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: var(--ds-radius-card);
   background: var(--card); color: var(--foreground); box-shadow: 0 .4rem 1.5rem #0002, 0 1px 3px #0001;
 }
+.popover.optionList { padding: .25rem; scroll-padding-block: .25rem; }
+.optionList > [role=option] { border-radius: max(0px, calc(var(--ds-radius-card) - .25rem - 1px)); }
+.trigger[role=combobox][aria-expanded=true]:focus-visible { outline: none; }
+.trigger:focus-visible ~ .optionList > [data-active=true] { outline: 2px solid var(--accent-foreground); outline-offset: -2px; }
 .calendar { box-sizing: border-box; width: min(17.25rem, calc(100vw - 1.25rem)); padding: .75rem; font-variant-numeric: tabular-nums; }
 .header,.header > div { display: flex; align-items: center; }
 .header { justify-content: space-between; min-height: 2rem; padding-top: .25rem; }

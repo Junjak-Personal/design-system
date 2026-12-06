@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { DesignTheme } from '../components/design-theme'
 import { Button } from '../components/ui/button'
+import { CodeBlock } from '../components/ui/code-block'
 import { Input } from '../components/ui/input'
 import { useLocale } from '../locale'
 import { version } from '../../package.json'
@@ -45,11 +46,10 @@ function ThemeGuide() {
   const exampleParams = new URLSearchParams({ path: '/story/examples-fieldnote-brand-theme--default' })
   const globals = query.get('globals')
   if (globals) exampleParams.set('globals', globals)
-  const codeStyle = 'my-3 overflow-x-auto rounded-lg border bg-secondary p-4 text-xs leading-relaxed sm:text-sm'
   return <article className="mx-auto grid max-w-4xl gap-7 p-4 sm:p-8">
     <header><h1 className="text-3xl font-bold tracking-tight">{text.heading}</h1><p className="mt-3 max-w-prose text-muted-foreground">{text.intro}</p><Button asChild variant="outline" size="sm" className="mt-4"><a target="_top" data-testid="guide-fieldnote-open" href={'./?' + exampleParams}>{text.fieldnote}</a></Button></header>
-    <section><h2 className="text-lg font-semibold">{text.install}</h2><pre className={codeStyle}><code>pnpm add https://design-system.jun-devlog.win/packages/design-system-{version}.tgz</code></pre></section>
-    <section><h2 className="text-lg font-semibold">{text.scope}</h2><pre className={codeStyle}><code>{example.replace('>저장<', '>' + text.save + '<')}</code></pre></section>
+    <CodeBlock title={text.install} language="sh" code={'pnpm add @junjak-personal/design-system@' + version} />
+    <CodeBlock title={text.scope} language="tsx" code={example.replace('>저장<', '>' + text.save + '<')} />
     <section><h2 className="mb-3 text-lg font-semibold">{text.demo}</h2><div className="grid gap-3 sm:grid-cols-2"><Sample appearance="light" /><Sample appearance="dark" /></div></section>
   </article>
 }

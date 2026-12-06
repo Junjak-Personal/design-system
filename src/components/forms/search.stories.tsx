@@ -19,7 +19,7 @@ function SearchExample() {
   return (
     <div className="mx-auto grid max-w-lg gap-4 rounded-xl border bg-card p-5">
       <SearchField name="city" label={copy.search} submitLabel={copy.submit} clearLabel={copy.clear}
-        searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setAppliedQuery} />
+        searchInput={searchInput} appliedQuery={appliedQuery} onSearchInputChange={setSearchInput} onSearch={setAppliedQuery} />
       {matches.length > 0 ? <ul className="divide-y divide-border">{matches.map(city =>
         <li key={city.en} className="py-2 text-sm">{city[locale]}</li>,
       )}</ul> : <p role="status" className="text-sm text-muted-foreground">{copy.noMatch}</p>}

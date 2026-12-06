@@ -1,0 +1,33 @@
+import type { Locale } from '../../locale'
+import type { ChartPattern } from './atlas-gallery'
+
+export const chartNames = {
+  'bar-chart': { ko: '막대 그래프', en: 'Bar Chart', ja: '横棒グラフ' },
+  'column-chart': { ko: '세로 막대 그래프', en: 'Column Chart', ja: '縦棒グラフ' },
+  'stacked-bar-chart': { ko: '누적 막대 그래프', en: 'Stacked Bar Chart', ja: '積み上げ棒グラフ' },
+  'line-chart': { ko: '선 그래프', en: 'Line Chart', ja: '折れ線グラフ' },
+  'area-chart': { ko: '영역 그래프', en: 'Area Chart', ja: '面グラフ' },
+  'sparkline': { ko: '스파크라인', en: 'Sparkline', ja: 'スパークライン' },
+  'slope-chart': { ko: '기울기 차트', en: 'Slope Chart', ja: 'スロープチャート' },
+  'waterfall-chart': { ko: '폭포 차트', en: 'Waterfall Chart', ja: 'ウォーターフォール' },
+  'bullet-chart': { ko: '불릿 차트', en: 'Bullet Chart', ja: 'ブレットチャート' },
+  'gantt-chart': { ko: '간트 차트', en: 'Gantt Chart', ja: 'ガントチャート' },
+  'pie-chart': { ko: '파이 차트', en: 'Pie Chart', ja: '円グラフ' },
+  'donut-chart': { ko: '도넛 차트', en: 'Donut Chart', ja: 'ドーナツグラフ' },
+  'polar-area-chart': { ko: '극좌표 차트', en: 'Polar Area Chart', ja: '極面積グラフ' },
+  'treemap': { ko: '트리맵', en: 'Treemap', ja: 'ツリーマップ' },
+  'radar-chart': { ko: '방사형 차트', en: 'Radar Chart', ja: 'レーダーチャート' },
+  'scatter-plot': { ko: '산점도', en: 'Scatter Plot', ja: '散布図' },
+  'bubble-chart': { ko: '버블 차트', en: 'Bubble Chart', ja: 'バブルチャート' },
+  'box-plot': { ko: '상자 그림', en: 'Box Plot', ja: '箱ひげ図' },
+  'histogram': { ko: '히스토그램', en: 'Histogram', ja: 'ヒストグラム' },
+  'gauge': { ko: '게이지', en: 'Gauge', ja: 'ゲージ' },
+  'choropleth-map': { ko: '단계 구분도', en: 'Choropleth Map', ja: '階級区分図' },
+  'chart-brushing': { ko: '차트 구간 선택', en: 'Chart Brushing', ja: '範囲選択' },
+  'calendar-heatmap': { ko: '달력 히트맵', en: 'Calendar Heatmap', ja: 'カレンダーヒートマップ' },
+  'heatmap': { ko: '히트맵', en: 'Heatmap', ja: 'ヒートマップ' },
+  'venn-diagram': { ko: '벤 다이어그램', en: 'Venn Diagram', ja: 'ベン図' },
+  'waffle-chart': { ko: '와플 차트', en: 'Waffle Chart', ja: 'ワッフルチャート' },
+  'candlestick-chart': { ko: '캔들스틱 차트', en: 'Candlestick Chart', ja: 'ローソク足' },
+  'kpi-card': { ko: 'KPI 카드', en: 'KPI Card', ja: 'KPIカード' },
+} satisfies Record<ChartPattern, Record<Locale, string>>

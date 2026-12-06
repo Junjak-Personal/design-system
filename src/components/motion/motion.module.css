@@ -61,8 +61,43 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll(root y)) {
     .progress[data-source="document"] .fill {
-      animation: reading-progress auto linear both;
+      animation-name: reading-progress;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root y);
     }
   }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    .disclosure::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--ds-motion-scale) ease-in-out,
+        content-visibility var(--ds-motion-scale) allow-discrete;
+    }
+
+    .disclosure[open]::details-content { block-size: auto; }
+  }
+
+  .field:has([aria-invalid="true"]) { animation: nudge var(--ds-motion-fade) ease-out; }
+}
+
+@keyframes nudge {
+  25% { transform: translateX(-3px); }
+  60% { transform: translateX(2px); }
+}
+
+.highlight {
+  background: linear-gradient(to top, color-mix(in srgb, var(--accent-foreground) 32%, transparent) 42%, transparent 42%) no-repeat;
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .highlight { animation: underline-in var(--ds-motion-reveal) var(--ds-motion-ease-out); }
+}
+@keyframes underline-in { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }

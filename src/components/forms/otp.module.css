@@ -1,0 +1,12 @@
+.control { position: relative; width: 100%; container-type: inline-size; overflow: clip; border-radius: var(--ds-radius-control); }
+.slots { display: flex; gap: 0; height: 2.75rem; }
+.slots span { flex: 1; border: 1px solid var(--border-strong); background: var(--card); }
+.slots span + span { border-left: 0; }
+.slots :first-child { border-radius: var(--ds-radius-control) 0 0 var(--ds-radius-control); }
+.slots :last-child { border-radius: 0 var(--ds-radius-control) var(--ds-radius-control) 0; }
+.control:focus-within { outline: 2px solid var(--accent-foreground); outline-offset: 3px; }
+.input { --inset: calc((100cqi / var(--otp-length) - 1ch) / 2);
+  position: absolute; inset: 0 auto 0 0; width: calc(100% + var(--inset) + 2px);
+  padding-inline-start: var(--inset); letter-spacing: calc(2 * var(--inset)); outline: none; border-radius: var(--ds-radius-control); background: transparent; font: 600 1.25rem/1 monospace; color: var(--foreground); }
+.control:has(:disabled) { opacity: .5; }
+.control:has([aria-invalid="true"]) .slots span { border-color: var(--destructive); }

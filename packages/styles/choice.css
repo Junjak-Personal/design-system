@@ -1,0 +1,20 @@
+:where([data-jds-theme]) .jds-choice-group { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+:where([data-jds-theme]) .jds-choice-group > legend { padding: 0; margin-block-end: .5rem; font-weight: 600; }
+:where([data-jds-theme]) .jds-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+:where([data-jds-theme]) .jds-choice {
+  box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-block-size: var(--ds-icon-target); max-inline-size: 100%; padding: .375rem .8rem;
+  border: 1px solid var(--ds-field-border); border-radius: var(--ds-radius-control);
+  background: var(--card); color: var(--foreground); font: inherit; cursor: pointer; overflow-wrap: anywhere;
+}
+:where([data-jds-theme]) button.jds-choice { border-radius: 999px; }
+:where([data-jds-theme]) .jds-choice:is(:has(input:checked), [aria-pressed="true"], [aria-checked="true"], [data-state="checked"], [data-state="on"]) {
+  border-color: var(--accent-foreground); color: var(--accent-foreground); background: var(--secondary);
+}
+:where([data-jds-theme]) .jds-choice:is(:focus-visible, :has(input:focus-visible)) { outline: 2px solid var(--accent-foreground); outline-offset: 2px; }
+:where([data-jds-theme]) .jds-choice:is(:disabled, :has(input:disabled), [data-disabled]) { opacity: .5; cursor: not-allowed; }
+:where([data-jds-theme]) .jds-choice > input[type=radio] {
+  position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%);
+}
+:where([data-jds-theme]) .jds-choice-icon { display: inline-flex; flex: none; font-size: var(--ds-icon-control); }
+:where([data-jds-theme]) .jds-choice-check { font-size: var(--ds-icon-inline); }

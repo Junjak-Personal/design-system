@@ -4,14 +4,15 @@ import close from '@iconify-icons/material-symbols/close'
 import { Button } from '../ui/button'
 import styles from './layout.module.css'
 
-export function AdaptiveDialog({ open, onOpenChange, title, closeLabel, children, footer, variant = 'sheet' }: {
+export function AdaptiveDialog({ open, onOpenChange, title, closeLabel, children, footer, descriptionId, variant = 'sheet' }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   title: string
   closeLabel: string
   children: ReactNode
   footer?: ReactNode
-  variant?: 'sheet' | 'dialog'
+  descriptionId?: string
+  variant?: 'sheet' | 'dialog' | 'alert'
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -24,15 +25,15 @@ export function AdaptiveDialog({ open, onOpenChange, title, closeLabel, children
   }, [open])
 
   return (
-    <dialog ref={dialog} aria-labelledby={titleId} data-variant={variant} className={styles.dialog}
+    <dialog ref={dialog} role={variant === 'alert' ? 'alertdialog' : undefined} aria-describedby={descriptionId} aria-labelledby={titleId} data-variant={variant} className={styles.dialog}
       onClose={event => { if (!event.currentTarget.open) onOpenChange(false) }}>
-      <header className="flex items-center justify-between gap-3 px-5 pt-5 pb-2">
+      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border p-4">
         <h1 id={titleId} className="text-xl font-semibold">{title}</h1>
-        <Button variant="ghost" size="icon" type="button" aria-label={closeLabel} title={closeLabel}
-          data-testid="dialog-panel-close" onClick={() => onOpenChange(false)}><Icon icon={close} aria-hidden="true" /></Button>
+        {variant !== 'alert' && <Button variant="ghost" size="icon-touch" type="button" aria-label={closeLabel} title={closeLabel}
+          data-testid="dialog-panel-close" onClick={() => onOpenChange(false)}><Icon icon={close} aria-hidden="true" /></Button>}
       </header>
-      <div className="px-5 pt-2 pb-5">{children}</div>
-      {footer}
+      <div className="min-h-0 overflow-y-auto overscroll-contain p-4">{children}</div>
+      {footer != null && <footer className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border p-4">{footer}</footer>}
     </dialog>
   )
 }

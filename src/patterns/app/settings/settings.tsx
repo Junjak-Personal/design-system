@@ -70,8 +70,8 @@ export function NivocaSettings({ locale, appearance, statistics }: NivocaSetting
       {page === 'quiz' && <QuizSettingsDetail locale={language} saved={preferences} onSave={setPreferences} onBack={() => setPage('settings')} />}
       {page === 'statistics' && <section ref={statisticsPanel} aria-label={text.stats} tabIndex={-1}>
         <Tooltip content={text.back}>
-          <Button size="icon" variant="ghost" aria-label={text.back}
-            data-testid="settings-statistics-back" onClick={() => setPage('settings')}><Icon icon={back} aria-hidden="true" /></Button>
+          <Button size="icon-touch" variant="ghost" aria-label={text.back}
+            data-testid="settings-statistics-back" onClick={() => setPage('settings')}><Icon icon={back} className="rtl:rotate-180" aria-hidden="true" /></Button>
         </Tooltip>
         {statistics}
       </section>}

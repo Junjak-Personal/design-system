@@ -1,4 +1,9 @@
+packages:
+  - 'packages/*'
 allowBuilds:
   esbuild: true
+  vue-demi: true
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  # Volar uses the TypeScript 6 compiler API, including when Vite resolves vue-tsc at the root.
+  'vue-tsc@3.3.14>typescript': 6.0.3
