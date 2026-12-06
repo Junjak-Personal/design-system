@@ -47,3 +47,7 @@
 .stop:focus-visible { outline-offset: -3px; }
 .number { flex: none; width: 1.75rem; height: 1.75rem; border: 1px solid var(--border-strong); font-size: .8rem; }
 .stop[aria-pressed=true] .number { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+
+.frameFallback { position: absolute; inset: 0; overflow: auto; display: flex; align-items: start; flex-direction: column; gap: .75rem; padding: 1rem; background: var(--card); color: var(--foreground); }
+.frameFallback ol { list-style: decimal; padding-inline-start: 1.5rem; }
+.frameFallback small { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }

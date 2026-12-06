@@ -34,7 +34,7 @@
     "build-storybook": "storybook build --disable-telemetry",
     "build:site": "pnpm typecheck && pnpm build && pnpm build-storybook && node scripts/package-site.mjs"
   },
-  "peerDependencies": { "mapbox-gl": "^3.36.1", "leaflet": "^1.9.4", "echarts": "^6.1.0", "react": "^19.3.1", "react-dom": "^19.3.1" },
+  "peerDependencies": { "mapbox-gl": "^3.29.0", "leaflet": "^1.9.4", "echarts": "^6.1.0", "react": "^19.3.1", "react-dom": "^19.3.1" },
   "peerDependenciesMeta": { "mapbox-gl": { "optional": true }, "leaflet": { "optional": true }, "echarts": { "optional": true } },
   "dependencies": {
     "@types/geojson": "7946.0.16",

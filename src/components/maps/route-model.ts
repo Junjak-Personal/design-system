@@ -57,3 +57,9 @@ export function markerButton(stop: RouteMapStop, index: number, className: strin
 export function geometryKey(geometry: RouteGeometry) {
   return JSON.stringify([geometry.points.map(({ id, label }) => [id, label]), geometry.locations, geometry.path])
 }
+
+export interface MapFrameOptions {
+  label: string
+  status: RouteStatus
+  stops?: readonly RouteMapStop[]
+}

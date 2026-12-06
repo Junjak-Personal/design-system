@@ -18,7 +18,7 @@ type FieldLabels = {
 
 type FieldAttributes = Pick<ComponentProps<'input'>, 'id' | 'required' | 'aria-describedby' | 'aria-invalid'>
 
-function FieldFrame({ label, description, error, children, id: suppliedId, required,
+export function FieldFrame({ label, description, error, children, id: suppliedId, required,
   'aria-describedby': describedBy, 'aria-invalid': invalid,
 }: FieldLabels & FieldAttributes & { children: (attributes: FieldAttributes) => ReactNode }) {
   const generatedId = useId()

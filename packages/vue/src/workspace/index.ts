@@ -1,0 +1,5 @@
+export { default as TreeView } from './TreeView.vue'
+export type { TreeNode, TreeRow } from '../../../../src/components/workspace/tree-model'
+export { default as ContextMenu } from './ContextMenu.vue'
+export type { ContextMenuAction } from '../../../../src/components/workspace/context-menu-model'
+export { default as WorkspaceSidebar } from './WorkspaceSidebar.vue'

@@ -1,0 +1,22 @@
+.frame { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--secondary); }
+.image { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.frame[data-status='loading'] { background: linear-gradient(120deg, var(--secondary), var(--card), var(--secondary)); }
+.frame[data-status='error'] > img { visibility: hidden; }
+.failed { position: absolute; inset: 0; display: grid; gap: .25rem; align-content: center; justify-items: center; padding: .5rem; text-align: center; color: var(--muted-foreground); font-size: .75rem; }
+.tile { display: grid; overflow: hidden; min-inline-size: 0; border: 1px solid var(--border); border-radius: var(--ds-radius-control); background: var(--card); color: var(--foreground); }
+.preview { position: relative; display: block; }
+.preview > .frame { aspect-ratio: var(--jds-photo-tile-ratio, 4 / 3); }
+.ordinal, .corner, .labels { position: absolute; }
+.ordinal { inset: .375rem auto auto .375rem; }
+.corner { inset: .375rem .375rem auto auto; }
+.labels { inset: auto .375rem .375rem; display: flex; flex-wrap: wrap; gap: .25rem; align-items: end; }
+.representative { background: var(--primary); color: var(--primary-foreground); }
+.cover { margin-inline-start: auto; background: var(--card); color: var(--foreground); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: .375rem; padding: .375rem .5rem; overflow-wrap: anywhere; text-align: start; font-size: .8125rem; }
+.dialogStage { display: grid; min-inline-size: 0; gap: .5rem; margin: 0; }
+.dialogStage > .frame { background: transparent; min-block-size: 7rem; }
+.dialogStage .image { inline-size: auto; block-size: auto; max-inline-size: 100%; max-block-size: 60dvh; object-fit: contain; }
+.dialogStage figcaption { color: var(--muted-foreground); overflow-wrap: anywhere; }
+dialog:has(> div > .dialogStage), [role='dialog']:has(> div > .dialogStage) { inline-size: min(64rem, calc(100% - 2rem)); max-block-size: 94dvh; }
+.count { margin-inline-end: auto; font-variant-numeric: tabular-nums; }
+.dialogStage[data-swipe='native'] { touch-action: pan-y pinch-zoom; }

@@ -9,7 +9,7 @@ export interface AvatarGroupProps {
   size?: AvatarSize
 }
 export const avatarSizes = { sm: 'size-7 text-xs', md: 'size-9 text-sm', lg: 'size-12 text-base' }
-export interface DropdownMenuItem { id: string; label: string; onSelect: () => void; disabled?: boolean; destructive?: boolean }
+export interface DropdownMenuItem { id: string; label: string; onSelect: () => void; disabled?: boolean; destructive?: boolean; checked?: boolean }
 export interface TooltipProps {
   content: string
   side?: 'top' | 'bottom' | 'left' | 'right'

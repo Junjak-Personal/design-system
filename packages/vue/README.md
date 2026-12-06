@@ -4,20 +4,20 @@ Vue 3와 Nuxt에서 J-DS 컴포넌트를 사용합니다. 패키지 루트는 �
 
 Nuxt 4.7.1, Vue 3.5.47, Vue Router 5.6.1 조합에서 프로덕션 SSR과 하이드레이션을 검증했습니다.
 
-## pic-blog와 Nuxt 앱에 설치하기
+## pic-blog와 personal-memo에 설치하기
 
-앱에 [GitHub Packages 인증](https://github.com/Junjak-Personal/design-system#github-packages-연결하기)을 설정하세요. 첫 알파 버전이 발행되면 Vue 패키지를 설치하세요. 전체 스타일은 Vue 패키지에 포함되어 있습니다. 별도의 `design-system-styles` 패키지는 일부 화면에만 토큰·선택·시트 스타일을 적용할 때 사용합니다.
+앱에 [GitHub Packages 인증](https://github.com/Junjak-Personal/design-system#github-packages-연결하기)을 설정하세요. 아래 명령으로 Vue 패키지의 알파 버전을 설치하세요. 전체 스타일은 Vue 패키지에 포함되어 있습니다. 별도의 `design-system-styles` 패키지는 일부 화면에만 토큰·선택·시트 스타일을 적용할 때 사용합니다.
 
 ```sh
 pnpm add --save-exact @junjak-personal/design-system-vue@0.7.0-alpha.0
 ```
 
-## 발행 전 로컬 설치
+## tarball로 로컬 설치하기
 
-J-DS 루트에서 `pnpm pack:adapters`를 실행하세요. 생성된 두 tarball을 사용하는 앱에서 함께 설치하세요. CSS만 쓸 때는 `design-system-styles` 파일만 설치하면 됩니다.
+J-DS 루트에서 `pnpm pack:adapters`를 실행하세요. 컴포넌트를 사용할 앱에서는 Vue tarball을 설치하세요. 토큰·선택·시트 CSS만 사용할 때는 `design-system-styles` tarball을 선택하세요.
 
 ```sh
-pnpm add /path/to/design-system/artifacts/adapters/junjak-personal-design-system-{styles,vue}-0.7.0-alpha.0.tgz
+pnpm add /path/to/design-system/artifacts/adapters/junjak-personal-design-system-vue-0.7.0-alpha.0.tgz
 ```
 
 ## Nuxt에서 전체 컴포넌트 사용하기
@@ -53,6 +53,30 @@ const selected = ref<string | null>(null)
     :stops="props.stops" :access-token="props.publicToken" />
 </template>
 ```
+
+### 기존 화면에서 부품 선택하기
+
+아래 이름은 Vue 패키지 루트에서 가져옵니다. 앱이 가진 데이터와 이벤트를 부품에 넘기면 화면별로 교체할 수 있습니다.
+
+| pic-blog 사용처 | 사용할 부품 | 앱에서 연결할 값과 동작 |
+| --- | --- | --- |
+| `PointGroupBoard`, 사진 선택 목록 | `PhotoTile`, `PhotoImage` | 원본·썸네일 URL, 순번, 대표·커버 표시. 삭제 버튼은 `#corner`, 드래그 핸들은 `#actions`에 넣습니다. |
+| 공개 상세와 편집기의 `PhotoLightbox` | `PhotoLightbox` | `v-model:index`로 열기·이동·닫기를 연결합니다. 그룹 경계는 `@group-step`, 기존 Swiper 확대는 `#stage`에서 처리합니다. |
+| `TripMap`, `PostsMap`, `BoardMap`, 클러스터·배정 미리보기 | `MapFrame` | 기존 지도 엔진을 `frame.canvas`에 붙입니다. `status`는 `loading`, `failed`, `ready` 중 하나입니다. `stops`에 좌표 목록을 주고 `@retry`에서 엔진을 다시 시작합니다. 범례는 기본 슬롯에 넣습니다. |
+| 편집·업로드·그룹 재계산 | `BusyRegion`, `ProgressBar`, `FileField`, `Slider`, `ActionBar` | 저장 중에는 `BusyRegion`으로 잠글 컨트롤을 감싸고 `mode="blocking"`을 지정합니다. 파일·진행률·반경·저장 동작은 앱이 관리합니다. |
+| 필터·통화·기간·더보기·뒤로 가기 | `ChoiceField`, `SelectField`, `DateRangePicker`, `DropdownMenu`, `Button`, `Tooltip` | 통화 포맷과 목적지, 단계별 뒤로 가기는 호출부가 결정합니다. 더보기 버튼의 모양은 `#trigger`로 지정할 수 있습니다. |
+| 빈 목록·오류·업데이트 안내·확인창 | `FeedbackState`, `InlineNotice`, `Snackbar`, `AdaptiveDialog`, `AlertDialog` | 재시도·저장·업데이트 설치 콜백을 앱에 연결합니다. |
+
+| personal-memo 사용처 | 사용할 부품 | 앱에서 연결할 값과 동작 |
+| --- | --- | --- |
+| `AppSidebar`, `MemoTree`, `MemoTreeRow` | `WorkspaceSidebar`, `TreeView`, `ContextMenu` | 폴더는 `children`을 갖는 노드로 변환합니다. 펼친 ID와 선택 ID, 모바일 패널 열림, 데스크톱 폭은 앱에서 보관합니다. 행 슬롯에 아이콘·체크박스·드래그 동작을 연결합니다. |
+| 할 일 목록·중요도·검색 옵션 | `Checkbox`, `DropdownMenu`, `Popover` | 메뉴 항목에 `checked`를 지정하면 선택 상태가 표시됩니다. 할 일 완료와 중요도 저장은 기존 액션을 호출합니다. |
+| 메모·폴더 검색, 태그, 공개 설정과 확인창 | `CommandPalette`, `Combobox`, `TagInput`, `FormField`, `AdaptiveDialog`, `AlertDialog` | 조회, 선택 후보, 공개 권한과 실제 삭제는 앱이 결정합니다. |
+| `MemoDatePicker`, 목차, 동기화 상태 | `CalendarPanel`, `Popover`, `DocumentOutline`, `SaveStatus`, `BusyRegion` | 날짜 한 번 선택은 하루, 두 번째는 기간 끝으로 변환합니다. 읽는 중에도 조작을 허용하는 영역은 `BusyRegion`의 기본 모드를 사용합니다. |
+| 편집기 도구·링크·파일·그림 | `Toolbar`, `Button`, `Tooltip`, `Separator`, `Popover`, `FileField`, `ProgressBar`, `AdaptiveDialog` | Tiptap selection과 명령, Excalidraw, 업로드·취소는 편집기가 담당합니다. 커서 위치에 뜨는 팝오버에는 `reference`와 `:manage-focus="false"`를 지정합니다. |
+| 사이드바 카운트와 상태·시음 차트 블록 | `CountBadge`, `StatusDot`, `MatrixPicker` | 배지는 앱의 아이콘과 함께 배치합니다. 좌표는 블록에 저장한 축과 레벨을 그대로 넘깁니다. |
+
+두 앱 모두 기존 폼·버튼·메뉴와 함께 쓸 수 있습니다. 전체 `styles.css`는 페이지의 기본 스타일도 설정합니다. 앱 전체 CSS에 추가할 때 기존 버튼·폼·본문의 색과 간격을 함께 확인하세요.
 
 ### 시음 노트 편집하기
 
