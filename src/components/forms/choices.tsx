@@ -1,4 +1,5 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
+import type { ChoiceOption } from './choice-option'
 import { cn } from '../../lib/utils'
 
 type SwitchRowProps = Omit<ComponentProps<'input'>, 'type' | 'role' | 'children'> & {
@@ -23,12 +24,12 @@ export function SwitchRow({ label, description, className, id: suppliedId, 'aria
   )
 }
 
-type Segment<Value extends string> = { value: Value; label: string; disabled?: boolean; icon?: ReactNode }
+type Segment<Value extends string> = ChoiceOption<Value> & { icon?: ReactNode }
 
 export function SegmentedControl<Value extends string>({ name, label, value, onValueChange, options, disabled, required }: {
   name: string
   label: string
-  value: Value
+  value: Value | null
   onValueChange: (value: Value) => void
   options: readonly Segment<Value>[]
   disabled?: boolean

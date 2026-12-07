@@ -30,10 +30,10 @@ Vue 3와 Nuxt에서는 `@junjak-personal/design-system-vue`를 설치하세요. 
 
 아래 예제는 React 앱에 「작업 공간 이름」 필드를 표시합니다. 시작하기 전에 앱의 `react`와 `react-dom` 버전이 모두 `^19.3.1` 범위인지 확인하세요.
 
-GitHub Packages에 첫 알파 버전이 등록되면 앱 디렉터리에서 설치하세요.
+앱 디렉터리에서 React 패키지를 설치하세요.
 
 ```sh
-pnpm add --save-exact @junjak-personal/design-system@0.7.0-alpha.0
+pnpm add --save-exact @junjak-personal/design-system@0.8.0
 ```
 
 앱의 진입점에서 `styles.css`를 한 번 불러오세요. 이 파일에는 Tailwind 유틸리티와 Pretendard JP 글꼴이 들어 있습니다. 아래 `Settings`를 화면에 렌더링하세요.
@@ -72,7 +72,7 @@ export function Settings() {
 
 | 용도 | 주요 컴포넌트 |
 | --- | --- |
-| 폼·검색 | `TextField`, `TextareaField`, `SelectField`, `TimeField`, `SwitchRow`, `SegmentedControl`, `SearchField`, `DatePicker`, `DateRangePicker`, `CheckboxList`, `NumberInput` |
+| 폼·검색 | `TextField`, `TextareaField`, `SelectField`, `TimeField`, `SwitchRow`, `SegmentedControl`, `SearchField`, `DatePicker`, `DateTimeSheet`, `DateRangePicker`, `CheckboxList`, `NumberInput` |
 | 페이지 레이아웃 | `Header`, `Footer`, `PageLayout` |
 | 앱 화면 | `AppShell`, `AppHeader`, `ActionBar`, `AdaptiveDialog`, `FeedbackState` |
 | 프로모션 | `PromotionHeader`, `PromotionHero`, `PromotionFeature`, `PromotionCta`, `PromotionFooter`, `PromotionDownloadLink`, `DeviceFrame` |
@@ -286,7 +286,7 @@ pnpm dev
 | 목적 | 명령 | 결과 |
 | --- | --- | --- |
 | 전체 테스트 | `pnpm test` | Vite+의 Vitest가 단위 테스트와 헤드리스 Chromium 브라우저 테스트를 실행합니다. Chromium을 처음 준비할 때는 `pnpm exec playwright install chromium`을 먼저 실행하세요. |
-| React·Vue 공개 API 대조 | `pnpm check:parity` | 두 패키지를 빌드하고 진입점별 런타임 내보내기와 타입 이름을 비교합니다. |
+| React·Vue 공개 API 대조 | `pnpm check:parity` | 두 패키지의 런타임·타입 내보내기를 비교하고, 서로 다른 시간대에서 SSR과 하이드레이션 후 선택·초기화·시트 확정·취소 동작을 검증합니다. |
 | Vue 어댑터 검증 | `pnpm test:vue` | 서버가 렌더링한 화면에서 키보드 선택, 포털 테마, 시트 적용·취소와 포커스 복귀를 확인합니다. |
 | 단위 테스트만 실행 | `pnpm test:unit` | 브라우저 없이 실행합니다. |
 | Ego Lite로 테스트 | `pnpm test:ego` | 설치된 Ego Lite의 별도 작업 공간에서 테스트한 뒤 그 공간을 닫습니다. |

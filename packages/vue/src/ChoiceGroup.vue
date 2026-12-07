@@ -1,4 +1,5 @@
-<script setup lang="ts" generic="Option extends { value: string; label: string; disabled?: boolean }">
+<script setup lang="ts" generic="Option extends ChoiceOption">
+import type { ChoiceOption } from '../../../src/components/forms/choice-option'
 defineProps<{
   name: string
   label: string

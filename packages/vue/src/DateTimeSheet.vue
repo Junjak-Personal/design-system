@@ -1,26 +1,29 @@
 <script setup lang="ts">
 import { ref, useId, watch } from 'vue'
+import { splitLocalDateTime, type DateTimeSheetLabels } from '../../../src/components/forms/date-time-model'
 import AdaptiveDialog from './AdaptiveDialog.vue'
 
-defineProps<{
-  title: string; dateLabel: string; timeLabel: string; cancelLabel: string; applyLabel: string; closeLabel: string
+defineProps<DateTimeSheetLabels & {
   portalTo?: string | HTMLElement
   appearance?: 'system' | 'light' | 'dark'
 }>()
 const value = defineModel<string>({ required: true })
+const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 const open = defineModel<boolean>('open', { required: true })
 const formId = useId()
 const day = ref('')
 const time = ref('')
 watch(open, showing => {
   if (!showing) return
-  const [date = '', clock = ''] = value.value.split('T')
+  const { day: date, time: clock } = splitLocalDateTime(value.value)
   day.value = date
   time.value = clock
 }, { immediate: true })
 
 function apply() {
-  value.value = day.value + 'T' + time.value
+  const next = day.value + 'T' + time.value
+  if (next === value.value) emit('update:modelValue', next)
+  else value.value = next
   open.value = false
 }
 </script>

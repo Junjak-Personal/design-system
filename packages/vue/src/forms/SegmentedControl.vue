@@ -1,4 +1,5 @@
-<script setup lang="ts" generic="Option extends { value: string; label: string; disabled?: boolean; icon?: IconifyIcon }">
+<script setup lang="ts" generic="Option extends ChoiceOption & { icon?: IconifyIcon }">
+import type { ChoiceOption } from '../../../../src/components/forms/choice-option'
 import { Icon, type IconifyIcon } from '@iconify/vue'
 import { useId } from 'vue'
 defineProps<{ name?: string; label: string; options: readonly Option[]; required?: boolean; disabled?: boolean }>()

@@ -1,4 +1,6 @@
+export type { ChoiceOption } from '../../../src/components/forms/choice-option'
 export { default as ChoiceGroup } from './ChoiceGroup.vue'
+export { instantToLocalDateTime, type DateTimeSheetLabels } from '../../../src/components/forms/date-time-model'
 export { default as DateTimeSheet } from './DateTimeSheet.vue'
 export { default as DesignTheme } from './DesignTheme.vue'
 export * from './ui'

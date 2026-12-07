@@ -19,14 +19,15 @@ export function AdaptiveDialog({ open, onOpenChange, title, closeLabel, children
 
   useLayoutEffect(() => {
     const element = dialog.current
-    if (!element || element.open === open) return
-    if (open) element.showModal()
-    else element.close()
+    if (open && element && !element.open) {
+      element.showModal()
+      return () => { if (element.open) element.close() }
+    }
   }, [open])
 
   return (
     <dialog ref={dialog} role={variant === 'alert' ? 'alertdialog' : undefined} aria-describedby={descriptionId} aria-labelledby={titleId} data-variant={variant} className={styles.dialog}
-      onClose={event => { if (!event.currentTarget.open) onOpenChange(false) }}>
+      onClose={event => { if (open && !event.currentTarget.open) onOpenChange(false) }}>
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border p-4">
         <h1 id={titleId} className="text-xl font-semibold">{title}</h1>
         {variant !== 'alert' && <Button variant="ghost" size="icon-touch" type="button" aria-label={closeLabel} title={closeLabel}

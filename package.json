@@ -1,6 +1,6 @@
 {
   "name": "@junjak-personal/design-system",
-  "version": "0.7.0-alpha.0",
+  "version": "0.8.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Junjak-Personal/design-system.git"
@@ -25,7 +25,7 @@
     "test": "vp test run",
     "test:ego": "vp test run --mode ego",
     "test:vue": "pnpm build:adapters && node --test scripts/test-vue.mjs packages/vue/tests/forms/forms.test.mjs",
-    "check:parity": "pnpm build && pnpm build:adapters && node scripts/check-framework-exports.mjs",
+    "check:parity": "pnpm build && pnpm build:adapters && node scripts/check-framework-exports.mjs && node --test scripts/test-form-contracts.mjs",
     "test:unit": "vp test run --project unit",
     "test:browser": "vp test run --project browser",
     "build": "vp build && tsc -p tsconfig.build.json",

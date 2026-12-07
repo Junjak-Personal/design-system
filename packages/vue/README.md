@@ -6,10 +6,10 @@ Nuxt 4.7.1, Vue 3.5.47, Vue Router 5.6.1 조합에서 프로덕션 SSR과 하이
 
 ## pic-blog와 personal-memo에 설치하기
 
-앱에 [GitHub Packages 인증](https://github.com/Junjak-Personal/design-system#github-packages-연결하기)을 설정하세요. 아래 명령으로 Vue 패키지의 알파 버전을 설치하세요. 전체 스타일은 Vue 패키지에 포함되어 있습니다. 별도의 `design-system-styles` 패키지는 일부 화면에만 토큰·선택·시트 스타일을 적용할 때 사용합니다.
+앱에 [GitHub Packages 인증](https://github.com/Junjak-Personal/design-system#github-packages-연결하기)을 설정하세요. 아래 명령으로 Vue 패키지를 설치하세요. 전체 스타일은 Vue 패키지에 포함되어 있습니다. 별도의 `design-system-styles` 패키지는 일부 화면에만 토큰·선택·시트 스타일을 적용할 때 사용합니다.
 
 ```sh
-pnpm add --save-exact @junjak-personal/design-system-vue@0.7.0-alpha.0
+pnpm add --save-exact @junjak-personal/design-system-vue@0.8.0
 ```
 
 ## tarball로 로컬 설치하기
@@ -17,7 +17,7 @@ pnpm add --save-exact @junjak-personal/design-system-vue@0.7.0-alpha.0
 J-DS 루트에서 `pnpm pack:adapters`를 실행하세요. 컴포넌트를 사용할 앱에서는 Vue tarball을 설치하세요. 토큰·선택·시트 CSS만 사용할 때는 `design-system-styles` tarball을 선택하세요.
 
 ```sh
-pnpm add /path/to/design-system/artifacts/adapters/junjak-personal-design-system-vue-0.7.0-alpha.0.tgz
+pnpm add /path/to/design-system/artifacts/adapters/junjak-personal-design-system-vue-0.8.0.tgz
 ```
 
 ## Nuxt에서 전체 컴포넌트 사용하기
@@ -155,6 +155,8 @@ const mealsOnly = ref(false)
 | 필터 켜기·끄기 | `FilterChip`의 boolean `v-model`, `#icon` | `FilterChip`의 `selected`, `onSelectedChange`, `icon` |
 | 시트 열기·닫기 | `AdaptiveDialog`의 `v-model:open` | `AdaptiveDialog`의 `open`, `onOpenChange` |
 
+단일 선택의 초기값과 초기화 값은 `null`입니다. 옵션의 `value`에는 저장할 식별자를, `label`에는 접근 가능한 이름을 넣으세요. 두 패키지에서 공통 타입 `ChoiceOption`을 가져올 수 있습니다. 사용자가 다른 항목을 선택하면 새 식별자를 한 번 전달합니다. 같은 항목을 다시 선택하거나 부모가 값을 바꾸면 변경 이벤트가 발생하지 않습니다.
+
 기존 Reka 컨트롤에 스타일만 입히려면 테마 안에 `jds-choices`를 두고, 각 radio나 toggle의 루트에 `jds-choice`를 붙이세요. `aria-checked`, `aria-pressed`, Reka의 `data-state="checked|on"`이 선택 모양을 결정합니다. 단일 선택은 radio, 독립 필터는 toggle입니다. 레이블과 키보드 처리는 원래 컨트롤이 맡습니다.
 
 ## 날짜·시간을 확정하는 시트
@@ -168,6 +170,16 @@ const mealsOnly = ref(false)
 </DateTimeSheet>
 ```
 
-「적용」은 날짜와 시간을 한 번에 확정합니다. 취소·닫기·Escape는 원래 값을 유지하고 트리거로 포커스를 돌립니다. 기본 편집기는 브라우저의 날짜·시간 입력을 사용합니다. 기존 달력이나 월 선택기를 유지하려면 `AdaptiveDialog`의 기본 슬롯에 넣고 푸터 버튼은 `#footer`에 전달하세요. 두 시트 모두 `#trigger`에는 포커스를 받을 수 있는 버튼 하나를 전달하세요.
+React에서는 같은 이름의 `DateTimeSheet`에 `value`, `onValueChange`, `open`, `onOpenChange`를 전달하고, 여는 버튼의 `onClick`에서 `open`을 켜세요. 시트를 열 때마다 현재 확정값으로 편집을 시작합니다. 「적용」은 값이 그대로여도 날짜와 시간을 한 번에 전달합니다. 취소·닫기·Escape는 원래 값을 유지하고 트리거로 포커스를 돌립니다. 기본 편집기는 브라우저의 날짜·시간 입력을 사용합니다. 기존 달력이나 월 선택기를 유지하려면 `AdaptiveDialog`의 기본 슬롯에 넣고 푸터 버튼은 `#footer`에 전달하세요. Vue에서는 두 시트 모두 `#trigger`에는 포커스를 받을 수 있는 버튼 하나를 전달하세요.
 
 기본 포털은 body에 열리며 콘텐츠에 자체 테마 경계를 둡니다. 가계부에서 재정의한 변수까지 상속하려면 `data-jds-theme` 경계 안에 포털용 요소를 두고 `portal-to="#ledger-overlays"`를 지정하세요. SSR 초기값은 서버와 클라이언트에 같은 값으로 전달하세요.
+
+### 날짜와 시간대
+
+| 기록하려는 값 | 전달하는 형식 | 예시 |
+| --- | --- | --- |
+| 달력 날짜 | `DatePicker`에 `YYYY-MM-DD` 문자열을 전달합니다. | `2025-07-19` |
+| 현지 날짜와 시간 | `DateTimeSheet`에 시간대가 없는 분 단위 값을 전달합니다. | `2025-07-19T00:05` |
+| 특정 시각 | 오프셋이나 `Z`가 있는 시각을 읽고, 표시할 IANA 시간대를 지정합니다. | `instantToLocalDateTime(new Date('2025-07-18T15:05:00Z'), 'Asia/Seoul')` → `2025-07-19T00:05` |
+
+`instantToLocalDateTime`은 React·Vue 양쪽 패키지에서 가져올 수 있습니다. SSR과 브라우저에 같은 시각과 표시 시간대를 전달하세요. 시트에서 편집한 값을 특정 시각으로 저장하는 앱은 입력에 사용한 시간대와 일광 절약 시간의 중복·누락 시각 처리 기준을 적용해야 합니다.
