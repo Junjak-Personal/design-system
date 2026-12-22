@@ -9,7 +9,7 @@ Nuxt 4.7.1, Vue 3.5.47, Vue Router 5.6.1 조합에서 프로덕션 SSR과 하이
 앱에 [GitHub Packages 인증](https://github.com/Junjak-Personal/design-system#github-packages-연결하기)을 설정하세요. 아래 명령으로 Vue 패키지를 설치하세요. 전체 스타일은 Vue 패키지에 포함되어 있습니다. 별도의 `design-system-styles` 패키지는 일부 화면에만 토큰·선택·시트 스타일을 적용할 때 사용합니다.
 
 ```sh
-pnpm add --save-exact @junjak-personal/design-system-vue@0.8.0
+pnpm add --save-exact @junjak-personal/design-system-vue@0.9.0
 ```
 
 ## tarball로 로컬 설치하기
@@ -17,7 +17,7 @@ pnpm add --save-exact @junjak-personal/design-system-vue@0.8.0
 J-DS 루트에서 `pnpm pack:adapters`를 실행하세요. 컴포넌트를 사용할 앱에서는 Vue tarball을 설치하세요. 토큰·선택·시트 CSS만 사용할 때는 `design-system-styles` tarball을 선택하세요.
 
 ```sh
-pnpm add /path/to/design-system/artifacts/adapters/junjak-personal-design-system-vue-0.8.0.tgz
+pnpm add /path/to/design-system/artifacts/adapters/junjak-personal-design-system-vue-0.9.0.tgz
 ```
 
 ## Nuxt에서 전체 컴포넌트 사용하기
