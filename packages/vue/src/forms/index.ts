@@ -1,5 +1,6 @@
-export type { ComboboxOption, ComboboxProps, DateRange } from './field'
+export type { ComboboxOption, ComboboxProps, DateRange, PrefixedTextFieldProps } from './field'
 export { default as TextField } from './TextField.vue'
+export { default as PrefixedTextField } from './PrefixedTextField.vue'
 export { default as TextareaField } from './TextareaField.vue'
 export { default as SelectField } from './SelectField.vue'
 export { default as TimeField } from './TimeField.vue'

@@ -1,4 +1,5 @@
 import type SettingsPickerRow from './SettingsPickerRow.vue'
+export { default as DangerZoneSection, type DangerZoneSectionProps } from './DangerZoneSection.vue'
 export { default as SettingsSection } from './SettingsSection.vue'
 export { default as SettingsRow } from './SettingsRow.vue'
 export { default as SettingsValueRow } from './SettingsValueRow.vue'

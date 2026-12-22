@@ -1,3 +1,4 @@
+export { default as AdaptiveFooterNav } from './AdaptiveFooterNav.vue'
 export { default as Breadcrumbs } from './Breadcrumbs.vue'
 export { default as Carousel } from './Carousel.vue'
 export { default as CommandPalette } from './CommandPalette.vue'

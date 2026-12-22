@@ -21,3 +21,17 @@ export interface FooterProps {
   testPrefix?: string
 }
 export interface ShellDestination<Id extends string = string> { id: Id; label: string }
+
+export interface AuthCardProps {
+  title?: string
+  subtitle?: string
+  eyebrow?: string
+  oauthDividerLabel?: string
+  headingLevel?: 1 | 2 | 3
+  maxWidth?: string
+  centered?: boolean
+}
+
+export interface AuthLayoutProps {
+  as?: 'main' | 'div' | 'section'
+}

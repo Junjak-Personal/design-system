@@ -1,3 +1,5 @@
 export { default as Accordion } from './Accordion.vue'
 export { default as ProgressBar } from './ProgressBar.vue'
+export { default as StorageMeter } from './StorageMeter.vue'
+export { formatStorageBytes } from './types'
 export type * from './types'
