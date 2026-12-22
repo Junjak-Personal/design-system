@@ -34,3 +34,24 @@ export interface CheckboxListProps<Value extends string = string> {
 }
 
 export type DateRange = { start: string; end: string }
+
+export interface PrefixedTextFieldProps {
+  prefix: string
+  label: string
+  hint?: string
+  error?: string
+  id?: string
+  name?: string
+  type?: 'text' | 'url' | 'email' | 'search' | 'tel'
+  placeholder?: string
+  disabled?: boolean
+  readonly?: boolean
+  required?: boolean
+  maxlength?: number | string
+  autocomplete?: string
+  inputmode?: 'none' | 'text' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal' | 'search'
+  suffix?: string
+  monospacePrefix?: boolean
+  'aria-describedby'?: string
+  'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling'
+}
